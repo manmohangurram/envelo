@@ -1,0 +1,3016 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Envelo — design prototype</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --paper: #080b10;
+                --page: #111823;
+                --sunk: #0d141d;
+                --rail: #0b1018;
+                --ink: #e9eef6;
+                --soft: #a9b6c7;
+                --mute: #8b99ab;
+                --accent: #7dd3fc;
+                --on-accent: #08111a;
+                --ok: #4ade80;
+                --fail: #fb7185;
+                --warn: #fbbf24;
+                --rule: rgba(233, 238, 246, 0.12);
+                --rule-soft: rgba(233, 238, 246, 0.07);
+                --card-radius: 14px;
+                --ctl-radius: 8px;
+                --stamp-radius: 4px;
+                --ui: "IBM Plex Sans", system-ui, sans-serif;
+                --serif: "Newsreader", Georgia, serif;
+                --mono: "IBM Plex Mono", ui-monospace, monospace;
+                --row: 40px;
+            }
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                height: 100%;
+            }
+            body {
+                margin: 0;
+                background: var(--paper);
+                color: var(--ink);
+                font: 400 14px/1.5 var(--ui);
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+
+            /* prototype chrome — not part of the product */
+            .proto {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 8px 14px;
+                background: #1a1d22;
+                border-bottom: 1px solid #2b2f36;
+                color: #9aa4b0;
+                font: 500 12px var(--ui);
+                flex: 0 0 auto;
+                flex-wrap: wrap;
+            }
+            .proto b {
+                color: #e6ebf2;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                font-size: 10.5px;
+            }
+            .proto select,
+            .proto button {
+                background: #23272e;
+                color: #dfe5ec;
+                border: 1px solid #343a42;
+                border-radius: 6px;
+                padding: 4px 8px;
+                font: 500 12px var(--ui);
+                cursor: pointer;
+            }
+            .proto button.on {
+                border-color: #6ea8d8;
+                color: #cfe6f7;
+            }
+            .proto .sep {
+                width: 1px;
+                height: 18px;
+                background: #343a42;
+            }
+
+            .frame {
+                flex: 1;
+                min-height: 0;
+                display: flex;
+                justify-content: center;
+                background: #05070a;
+            }
+            .app {
+                width: 100%;
+                max-width: 1440px;
+                display: grid;
+                grid-template-columns: 244px 1fr;
+                min-height: 0;
+                background: var(--paper);
+                position: relative;
+            }
+            .app.bare {
+                grid-template-columns: 1fr;
+            }
+            .app.bare .rail,
+            .app.bare .mbar {
+                display: none;
+            }
+
+            /* rail */
+            .rail {
+                background: var(--rail);
+                border-right: 1px solid var(--rule);
+                padding: 20px 12px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                overflow: hidden;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 4px 10px 20px;
+            }
+            .mark {
+                width: 22px;
+                height: 22px;
+                border: 1.5px solid var(--accent);
+                border-radius: 6px;
+                position: relative;
+            }
+            .mark::after {
+                content: "";
+                position: absolute;
+                inset: 5px 4px auto;
+                height: 1.5px;
+                background: var(--accent);
+                transform: rotate(-18deg);
+                transform-origin: left;
+            }
+            .brand span {
+                font: 500 15px var(--serif);
+                letter-spacing: -0.01em;
+            }
+            .nav a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                height: 34px;
+                padding: 0 10px;
+                border-radius: 8px;
+                color: var(--soft);
+                text-decoration: none;
+                font-size: 13.5px;
+            }
+            .nav a.active {
+                background: rgba(125, 211, 252, 0.09);
+                color: var(--ink);
+                box-shadow: inset 2px 0 0 var(--accent);
+            }
+            .nav .group {
+                margin: 16px 0 4px;
+                padding: 0 10px;
+                font: 500 10px var(--ui);
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: var(--mute);
+            }
+            .nav .dotmark {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--mute);
+                opacity: 0.55;
+            }
+            .nav a.active .dotmark {
+                background: var(--accent);
+                opacity: 1;
+            }
+
+            .mbar {
+                display: none;
+                border-top: 1px solid var(--rule);
+                background: var(--rail);
+                padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+                justify-content: space-around;
+            }
+            .mbar a {
+                color: var(--mute);
+                text-decoration: none;
+                font-size: 10.5px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+            }
+            .mbar a.active {
+                color: var(--accent);
+            }
+
+            /* page */
+            .page {
+                padding: 32px;
+                overflow: auto;
+                min-width: 0;
+            }
+            .eyebrow {
+                font: 500 10.5px var(--ui);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--mute);
+            }
+            .headrow {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 16px;
+                margin: 8px 0 6px;
+            }
+            h1 {
+                font: 500 32px/1.1 var(--serif);
+                letter-spacing: -0.015em;
+                margin: 0;
+            }
+            .sub {
+                color: var(--soft);
+                font-size: 13px;
+                margin-bottom: 24px;
+            }
+            .actions {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+            }
+            .btn {
+                height: 34px;
+                padding: 0 14px;
+                border-radius: 999px;
+                border: 1px solid var(--rule);
+                background: transparent;
+                color: var(--ink);
+                font: 500 13px var(--ui);
+                cursor: pointer;
+                white-space: nowrap;
+            }
+            .btn.solid {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: var(--on-accent);
+                font-weight: 600;
+            }
+            .btn.quiet {
+                border-color: transparent;
+                color: var(--soft);
+            }
+            .btn.danger {
+                border-color: rgba(251, 113, 133, 0.5);
+                color: var(--fail);
+            }
+            .btn.sm {
+                height: 28px;
+                padding: 0 10px;
+                font-size: 12px;
+            }
+            .btn:disabled {
+                opacity: 0.4;
+                cursor: default;
+            }
+            .num {
+                font-family: var(--mono);
+                font-variant-numeric: tabular-nums;
+            }
+            .link {
+                color: var(--accent);
+                text-decoration: none;
+                font-size: 12.5px;
+            }
+
+            /* band */
+            .band {
+                border: 1px solid var(--rule);
+                background: var(--page);
+                border-radius: var(--card-radius);
+                padding: 20px 22px;
+                margin-bottom: 16px;
+                display: flex;
+                gap: 40px;
+                align-items: flex-end;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+            .band-label {
+                font: 500 10.5px var(--ui);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--mute);
+            }
+            .hero {
+                font: 500 46px/1 var(--serif);
+                letter-spacing: -0.02em;
+                margin-top: 8px;
+            }
+            .facts {
+                display: flex;
+                gap: 28px;
+            }
+            .facts div {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+            .facts span {
+                font: 500 10.5px var(--ui);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--mute);
+            }
+            .facts b {
+                font: 500 15px var(--mono);
+                color: var(--ink);
+            }
+            .ok-text {
+                color: var(--ok);
+            }
+            .fail-text {
+                color: var(--fail);
+            }
+            .warn-text {
+                color: var(--warn);
+            }
+
+            /* cards & tables */
+            .card {
+                background: var(--page);
+                border: 1px solid var(--rule);
+                border-radius: var(--card-radius);
+                margin-bottom: 16px;
+                overflow: hidden;
+            }
+            .card-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 12px 18px;
+                border-bottom: 1px solid var(--rule);
+                font: 500 10.5px var(--ui);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--mute);
+            }
+            .card-body {
+                padding: 16px 18px;
+            }
+            .card-foot {
+                padding: 10px 18px;
+                border-top: 1px solid var(--rule);
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 8px;
+                color: var(--mute);
+                font-size: 12px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            thead th {
+                height: 30px;
+                padding: 0 18px;
+                text-align: left;
+                font: 500 10px var(--ui);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--mute);
+                border-bottom: 1px solid var(--rule);
+                white-space: nowrap;
+            }
+            td {
+                height: var(--row);
+                padding: 0 18px;
+                border-bottom: 1px solid var(--rule-soft);
+                font-size: 13px;
+                vertical-align: middle;
+            }
+            tr:last-child td {
+                border-bottom: 0;
+            }
+            th.right,
+            td.right {
+                text-align: right;
+            }
+            .trunc {
+                max-width: 340px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                display: block;
+            }
+            .addr {
+                font: 400 12px var(--mono);
+                color: var(--soft);
+            }
+            .muted {
+                color: var(--mute);
+            }
+            .rowlink:hover {
+                background: rgba(233, 238, 246, 0.03);
+                cursor: pointer;
+            }
+
+            /* stamps */
+            .stamp {
+                display: inline-block;
+                padding: 2px 6px;
+                border-radius: var(--stamp-radius);
+                font: 500 10.5px var(--mono);
+                letter-spacing: 0.06em;
+                white-space: nowrap;
+            }
+            .stamp.ok {
+                color: var(--ok);
+                background: rgba(74, 222, 128, 0.14);
+            }
+            .stamp.fail {
+                color: var(--fail);
+                background: rgba(251, 113, 133, 0.14);
+            }
+            .stamp.warn {
+                color: var(--warn);
+                background: rgba(251, 191, 36, 0.14);
+            }
+            .stamp.mute {
+                color: var(--mute);
+                background: rgba(139, 153, 171, 0.12);
+            }
+
+            /* controls */
+            .seg {
+                display: inline-flex;
+                border: 1px solid var(--rule);
+                border-radius: 999px;
+                overflow: hidden;
+            }
+            .seg span {
+                padding: 6px 12px;
+                font-size: 12px;
+                color: var(--soft);
+                cursor: pointer;
+            }
+            .seg span.on {
+                background: var(--sunk);
+                color: var(--ink);
+            }
+            .input,
+            .select {
+                height: 34px;
+                border: 1px solid var(--rule);
+                border-radius: var(--ctl-radius);
+                background: var(--sunk);
+                color: var(--ink);
+                padding: 0 10px;
+                font: 400 13px var(--ui);
+                min-width: 200px;
+            }
+            .select {
+                display: inline-flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                cursor: pointer;
+            }
+            .select .caret {
+                color: var(--mute);
+                font-size: 10px;
+            }
+            .field {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                margin-bottom: 16px;
+            }
+            .field > .label {
+                font: 500 10.5px var(--ui);
+                letter-spacing: 0.09em;
+                text-transform: uppercase;
+                color: var(--mute);
+            }
+            .hint {
+                font-size: 12px;
+                color: var(--mute);
+            }
+            .err-text {
+                font-size: 12px;
+                color: var(--fail);
+            }
+            .sw {
+                width: 34px;
+                height: 20px;
+                border-radius: 999px;
+                background: rgba(233, 238, 246, 0.16);
+                position: relative;
+                display: inline-block;
+                cursor: pointer;
+                flex: 0 0 auto;
+            }
+            .sw::after {
+                content: "";
+                position: absolute;
+                top: 3px;
+                left: 3px;
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                background: var(--soft);
+            }
+            .sw.on {
+                background: rgba(125, 211, 252, 0.35);
+            }
+            .sw.on::after {
+                left: 17px;
+                background: var(--accent);
+            }
+            .box {
+                width: 16px;
+                height: 16px;
+                border-radius: 4px;
+                border: 1px solid var(--rule);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 10px;
+                color: var(--on-accent);
+                flex: 0 0 auto;
+            }
+            .box.on {
+                background: var(--accent);
+                border-color: var(--accent);
+            }
+            .pick {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 12px;
+                border: 1px solid var(--rule);
+                border-radius: 10px;
+                margin-bottom: 8px;
+                cursor: pointer;
+            }
+            .pick .grow {
+                flex: 1;
+                min-width: 0;
+            }
+            .pick .name {
+                font-size: 13px;
+            }
+            .pick .host {
+                font: 400 11.5px var(--mono);
+                color: var(--mute);
+            }
+
+            /* tabs */
+            .tabs {
+                display: flex;
+                gap: 2px;
+                border-bottom: 1px solid var(--rule);
+                margin: 22px 0 20px;
+            }
+            .tabs button {
+                background: transparent;
+                border: 0;
+                border-bottom: 2px solid transparent;
+                color: var(--mute);
+                padding: 10px 14px;
+                font: 500 13px var(--ui);
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .tabs button.active {
+                color: var(--ink);
+                border-bottom-color: var(--accent);
+            }
+            .tabs .dot {
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: var(--accent);
+            }
+            .tabs .dot.warn {
+                background: var(--warn);
+            }
+            .panel[hidden] {
+                display: none;
+            }
+
+            /* misc surfaces */
+            .json {
+                margin: 0;
+                padding: 16px 18px;
+                background: var(--sunk);
+                font: 400 12.5px/1.7 var(--mono);
+                color: var(--ink);
+                overflow-x: auto;
+            }
+            .json .k {
+                color: var(--mute);
+            }
+            .json .p {
+                color: var(--mute);
+            }
+            .editor {
+                margin: 0;
+                padding: 14px 16px;
+                background: var(--sunk);
+                border: 1px solid var(--rule);
+                border-radius: var(--ctl-radius);
+                font: 400 12.5px/1.75 var(--mono);
+                color: var(--ink);
+                overflow-x: auto;
+                white-space: pre;
+            }
+            .editor .ph {
+                color: var(--accent);
+            }
+            .chips {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+                margin-top: 10px;
+            }
+            .chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 3px 8px;
+                border-radius: 999px;
+                border: 1px solid var(--rule);
+                background: var(--sunk);
+                font: 400 11.5px var(--mono);
+                color: var(--soft);
+                cursor: pointer;
+            }
+            .empty {
+                padding: 40px 20px;
+                text-align: center;
+                color: var(--mute);
+                font-size: 13px;
+            }
+            .empty b {
+                display: block;
+                color: var(--ink);
+                font: 500 15px var(--ui);
+                margin-bottom: 6px;
+            }
+            .band-err {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 16px;
+                border: 1px solid rgba(251, 113, 133, 0.35);
+                background: rgba(251, 113, 133, 0.08);
+                border-radius: 10px;
+                margin-bottom: 16px;
+                font-size: 13px;
+                color: var(--ink);
+            }
+            .band-err .tag {
+                font: 500 10.5px var(--mono);
+                color: var(--fail);
+                letter-spacing: 0.06em;
+            }
+            .band-err .grow {
+                flex: 1;
+            }
+            .attn {
+                padding: 4px 0;
+            }
+            .attn-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 11px 18px;
+                border-bottom: 1px solid var(--rule-soft);
+                font-size: 13px;
+            }
+            .attn-item:last-child {
+                border-bottom: 0;
+            }
+            .attn-item .grow {
+                flex: 1;
+            }
+            .warnmark {
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                border: 1px solid rgba(251, 191, 36, 0.5);
+                color: var(--warn);
+                font: 600 11px var(--mono);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 auto;
+            }
+
+            /* two-column layouts */
+            .split {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr;
+                gap: 16px;
+                align-items: start;
+            }
+            .split.wide {
+                grid-template-columns: 1.55fr 1fr;
+            }
+
+            /* teach */
+            .msghead {
+                padding: 12px 18px;
+                border-bottom: 1px solid var(--rule);
+                display: grid;
+                grid-template-columns: auto 1fr;
+                gap: 4px 14px;
+                font-size: 12.5px;
+            }
+            .msghead .k {
+                font: 500 10px var(--ui);
+                letter-spacing: 0.1em;
+                color: var(--mute);
+                text-transform: uppercase;
+                padding-top: 2px;
+            }
+            .body {
+                padding: 20px 18px;
+                background: var(--sunk);
+                font-size: 14px;
+                line-height: 1.7;
+                white-space: pre-wrap;
+                max-width: 72ch;
+            }
+            .body mark {
+                background: rgba(125, 211, 252, 0.18);
+                color: var(--ink);
+                border-radius: 3px;
+                padding: 0 2px;
+            }
+            .hl-label {
+                font: 500 10px var(--mono);
+                letter-spacing: 0.06em;
+                color: var(--accent);
+                background: rgba(125, 211, 252, 0.12);
+                border-radius: 3px;
+                padding: 1px 4px;
+                margin-left: 4px;
+                vertical-align: 2px;
+            }
+            .checklist {
+                display: flex;
+                flex-direction: column;
+            }
+            .check {
+                display: flex;
+                align-items: baseline;
+                gap: 10px;
+                padding: 10px 18px;
+                border-bottom: 1px solid var(--rule-soft);
+                font-size: 13px;
+            }
+            .check:last-child {
+                border-bottom: 0;
+            }
+            .check .key {
+                font: 400 12.5px var(--mono);
+                width: 96px;
+                flex: 0 0 auto;
+            }
+            .check .val {
+                font: 400 12.5px var(--mono);
+                color: var(--soft);
+                flex: 1;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .check .tick {
+                color: var(--ok);
+            }
+            .check.pending .val,
+            .check.pending .tick {
+                color: var(--mute);
+            }
+
+            /* timeline */
+            .tl {
+                padding: 4px 18px 14px;
+                font-size: 12.5px;
+            }
+            .tl div {
+                display: flex;
+                gap: 10px;
+                padding: 8px 0;
+                border-bottom: 1px solid var(--rule-soft);
+            }
+            .tl div:last-child {
+                border-bottom: 0;
+            }
+            .tl .t {
+                font-family: var(--mono);
+                color: var(--mute);
+                width: 44px;
+                flex: 0 0 auto;
+            }
+            .tl .code {
+                font-family: var(--mono);
+                width: 38px;
+                flex: 0 0 auto;
+            }
+            .tl .note {
+                color: var(--soft);
+                font-family: var(--mono);
+                font-size: 11.5px;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            /* dialogs */
+            .scrim {
+                position: absolute;
+                inset: 0;
+                background: rgba(4, 6, 9, 0.66);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 24px;
+                z-index: 20;
+            }
+            .scrim.open {
+                display: flex;
+            }
+            .modal {
+                width: 100%;
+                max-width: 560px;
+                background: var(--page);
+                border: 1px solid var(--rule);
+                border-radius: 18px;
+                overflow: hidden;
+                box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+                max-height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .modal.sm {
+                max-width: 440px;
+            }
+            .modal.lg {
+                max-width: 720px;
+            }
+            .modal-head {
+                padding: 16px 20px;
+                border-bottom: 1px solid var(--rule);
+                font: 500 15px var(--ui);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .modal-body {
+                padding: 20px;
+                overflow: auto;
+            }
+            .modal-foot {
+                padding: 14px 20px;
+                border-top: 1px solid var(--rule);
+                display: flex;
+                gap: 8px;
+                align-items: center;
+            }
+            .modal-foot .grow {
+                flex: 1;
+            }
+
+            .toast {
+                position: absolute;
+                right: 20px;
+                bottom: 20px;
+                background: var(--page);
+                border: 1px solid var(--rule);
+                border-radius: 10px;
+                padding: 10px 14px;
+                font-size: 13px;
+                display: none;
+                z-index: 30;
+            }
+            .toast.open {
+                display: block;
+            }
+
+            /* centre screens */
+            .centre {
+                min-height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 40px 16px;
+            }
+            .authcard {
+                width: 100%;
+                max-width: 380px;
+            }
+            .authcard .brand {
+                padding: 0 0 24px;
+            }
+
+            /* narrow preview */
+            .app.narrow {
+                max-width: 390px;
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr auto;
+            }
+            .app.narrow .rail {
+                display: none;
+            }
+            .app.narrow .mbar {
+                display: flex;
+            }
+            .app.narrow .page {
+                padding: 16px;
+            }
+            .app.narrow .split,
+            .app.narrow .split.wide {
+                grid-template-columns: 1fr;
+            }
+            .app.narrow .headrow {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .app.narrow .hero {
+                font-size: 38px;
+            }
+            .app.narrow .band {
+                gap: 20px;
+                padding: 16px;
+            }
+            .app.narrow .facts {
+                gap: 20px;
+            }
+            .app.narrow .hide-sm {
+                display: none;
+            }
+            .app.narrow .trunc {
+                max-width: 160px;
+            }
+            .app.narrow .card {
+                overflow-x: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="proto">
+            <b>Prototype</b>
+            <select id="screens">
+                <option value="overview">Overview</option>
+                <option value="parsers">Parsers</option>
+                <option value="parser">Parser editor</option>
+                <option value="teach">Teach template</option>
+                <option value="matches">Matches</option>
+                <option value="match">Match detail</option>
+                <option value="match-failed">
+                    Match detail — failed extraction
+                </option>
+                <option value="mail">Mail</option>
+                <option value="message">Message view</option>
+                <option value="mailboxes">Mailboxes</option>
+                <option value="notifiers">Notifiers</option>
+                <option value="settings">Settings</option>
+                <option value="setup">Setup</option>
+                <option value="login">Login</option>
+            </select>
+            <span class="sep"></span>
+            <button data-open="mailbox-modal">Mailbox modal</button>
+            <button data-open="confirm-modal">Confirm</button>
+            <button data-open="payload-modal">Payload preview</button>
+            <button data-open="picker-modal">Message picker</button>
+            <span class="sep"></span>
+            <button id="width">390px</button>
+        </div>
+
+        <div class="frame">
+            <div class="app" id="app">
+                <aside class="rail">
+                    <div class="brand">
+                        <i class="mark"></i><span>Envelo</span>
+                    </div>
+                    <nav class="nav">
+                        <a href="#" class="active" data-screen="overview"
+                            ><i class="dotmark"></i>Overview</a
+                        >
+                        <a href="#" data-screen="parsers"
+                            ><i class="dotmark"></i>Parsers</a
+                        >
+                        <a href="#" data-screen="matches"
+                            ><i class="dotmark"></i>Matches</a
+                        >
+                        <a href="#" data-screen="mail"
+                            ><i class="dotmark"></i>Mail</a
+                        >
+                        <div class="group">Configure</div>
+                        <a href="#" data-screen="mailboxes"
+                            ><i class="dotmark"></i>Mailboxes</a
+                        >
+                        <a href="#" data-screen="notifiers"
+                            ><i class="dotmark"></i>Notifiers</a
+                        >
+                        <a href="#" data-screen="settings"
+                            ><i class="dotmark"></i>Settings</a
+                        >
+                    </nav>
+                </aside>
+
+                <main class="page">
+                    <!-- ─────────── OVERVIEW ─────────── -->
+                    <section class="screen" data-screen="overview">
+                        <div class="eyebrow">Pipeline</div>
+                        <div class="headrow">
+                            <h1>Overview</h1>
+                            <div class="actions">
+                                <button class="btn">Poll all</button>
+                            </div>
+                        </div>
+                        <div class="sub">last poll 12s ago</div>
+
+                        <div class="band">
+                            <div>
+                                <div class="band-label">Matched today</div>
+                                <div class="hero">12</div>
+                            </div>
+                            <div class="facts">
+                                <div><span>Parsers active</span><b>3</b></div>
+                                <div>
+                                    <span>Failed 24h</span
+                                    ><b class="fail-text">1</b>
+                                </div>
+                                <div><span>Mailboxes</span><b>2 of 2</b></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <span>Needs attention</span>
+                            </div>
+                            <div class="attn">
+                                <div class="attn-item">
+                                    <i class="warnmark">!</i>
+                                    <span class="grow"
+                                        >Delivery failed · IDFC card spend →
+                                        webhook returned 401</span
+                                    >
+                                    <button class="btn sm">Retry</button>
+                                </div>
+                                <div class="attn-item">
+                                    <i class="warnmark">!</i>
+                                    <span class="grow"
+                                        >2 messages matched more than one
+                                        template</span
+                                    >
+                                    <button class="btn sm">Review</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <span>Recent matches</span
+                                ><a class="link" href="#">All matches</a>
+                            </div>
+                            <table>
+                                <tbody>
+                                    <tr class="rowlink">
+                                        <td
+                                            class="num muted"
+                                            style="width: 70px"
+                                        >
+                                            12:04
+                                        </td>
+                                        <td>
+                                            <span class="trunc"
+                                                >INR 569.00 was spent using your
+                                                IDFC FIRST Bank Credit
+                                                Card…</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">
+                                            IDFC card spend
+                                        </td>
+                                        <td class="right">
+                                            <span class="stamp ok"
+                                                >DELIVERED</span
+                                            >
+                                        </td>
+                                    </tr>
+                                    <tr class="rowlink">
+                                        <td class="num muted">11:02</td>
+                                        <td>
+                                            <span class="trunc"
+                                                >Salary credited to your
+                                                account</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">
+                                            HDFC salary
+                                        </td>
+                                        <td class="right">
+                                            <span class="stamp ok"
+                                                >DELIVERED</span
+                                            >
+                                        </td>
+                                    </tr>
+                                    <tr class="rowlink">
+                                        <td class="num muted">09:48</td>
+                                        <td>
+                                            <span class="trunc"
+                                                >Your card statement is
+                                                ready</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">
+                                            IDFC card spend
+                                        </td>
+                                        <td class="right">
+                                            <span class="stamp fail"
+                                                >FAILED EXTRACTION</span
+                                            >
+                                        </td>
+                                    </tr>
+                                    <tr class="rowlink">
+                                        <td class="num muted">08:15</td>
+                                        <td>
+                                            <span class="trunc"
+                                                >INR 1,299.00 was spent at
+                                                SWIGGY</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">
+                                            IDFC card spend
+                                        </td>
+                                        <td class="right">
+                                            <span class="stamp warn"
+                                                >RETRYING</span
+                                            >
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── PARSERS ─────────── -->
+                    <section class="screen" data-screen="parsers" hidden>
+                        <div class="eyebrow">Configure</div>
+                        <div class="headrow">
+                            <h1>Parsers</h1>
+                            <div class="actions">
+                                <button class="btn solid">New parser</button>
+                            </div>
+                        </div>
+                        <div class="sub">3 parsers · 2 active</div>
+
+                        <div class="card">
+                            <div class="attn">
+                                <div class="attn-item">
+                                    <span class="grow">
+                                        <span style="font-size: 14px"
+                                            >IDFC card spend</span
+                                        ><br />
+                                        <span
+                                            class="muted"
+                                            style="font-size: 12.5px"
+                                            >from ends with @idfcfirstbank.com ·
+                                            subject contains transaction —
+                                            ALL</span
+                                        ><br />
+                                        <span
+                                            class="num muted"
+                                            style="font-size: 11.5px"
+                                            >4 fields · 2 templates · ntfy ·
+                                            matched 2m ago</span
+                                        >
+                                    </span>
+                                    <span class="stamp ok">OK</span>
+                                    <span class="sw on"></span>
+                                </div>
+                                <div class="attn-item">
+                                    <span class="grow">
+                                        <span style="font-size: 14px"
+                                            >HDFC salary</span
+                                        ><br />
+                                        <span
+                                            class="muted"
+                                            style="font-size: 12.5px"
+                                            >from equals alerts@hdfcbank.com —
+                                            ALL</span
+                                        ><br />
+                                        <span
+                                            class="num muted"
+                                            style="font-size: 11.5px"
+                                            >3 fields · 1 template · webhook ·
+                                            matched 1h ago</span
+                                        >
+                                    </span>
+                                    <span class="stamp warn">INCOMPLETE</span>
+                                    <span class="sw on"></span>
+                                </div>
+                                <div class="attn-item">
+                                    <span class="grow">
+                                        <span style="font-size: 14px"
+                                            >Statement PDF</span
+                                        ><br />
+                                        <span
+                                            class="muted"
+                                            style="font-size: 12.5px"
+                                            >subject contains statement —
+                                            ALL</span
+                                        ><br />
+                                        <span
+                                            class="num muted"
+                                            style="font-size: 11.5px"
+                                            >2 fields · 0 templates · ntfy</span
+                                        >
+                                    </span>
+                                    <span class="stamp warn">NO TEMPLATES</span>
+                                    <span class="sw"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── PARSER EDITOR ─────────── -->
+                    <section class="screen" data-screen="parser" hidden>
+                        <div class="eyebrow">Parsers / IDFC card spend</div>
+                        <div class="headrow">
+                            <h1>IDFC card spend</h1>
+                            <div class="actions">
+                                <span class="stamp warn">UNSAVED</span>
+                                <span class="sw on"></span>
+                                <button class="btn">Preview</button>
+                                <button class="btn solid">Save</button>
+                            </div>
+                        </div>
+                        <div class="sub">2 templates · last matched 2m ago</div>
+
+                        <div class="tabs" id="ptabs">
+                            <button class="active" data-tab="p-details">
+                                Details
+                            </button>
+                            <button data-tab="p-conditions">
+                                Conditions<span class="dot warn"></span>
+                            </button>
+                            <button data-tab="p-fields">Fields</button>
+                            <button data-tab="p-templates">Templates</button>
+                            <button data-tab="p-delivery">
+                                Delivery<span class="dot"></span>
+                            </button>
+                        </div>
+
+                        <div class="panel" data-panel="p-details">
+                            <div class="split">
+                                <div class="card">
+                                    <div class="card-head">
+                                        <span>Mailboxes</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="pick">
+                                            <span class="box on">✓</span
+                                            ><span class="grow"
+                                                ><span class="name"
+                                                    >HDFC primary</span
+                                                ><br /><span class="host"
+                                                    >imap.hdfcbank.com ·
+                                                    user@example.com</span
+                                                ></span
+                                            ><span class="stamp ok">OK</span>
+                                        </div>
+                                        <div class="pick">
+                                            <span class="box on">✓</span
+                                            ><span class="grow"
+                                                ><span class="name"
+                                                    >Fastmail</span
+                                                ><br /><span class="host"
+                                                    >imap.fastmail.com ·
+                                                    me@fastmail.com</span
+                                                ></span
+                                            ><span class="stamp ok">OK</span>
+                                        </div>
+                                        <div class="pick">
+                                            <span class="box"></span
+                                            ><span class="grow"
+                                                ><span class="name">Work</span
+                                                ><br /><span class="host"
+                                                    >imap.company.com ·
+                                                    me@company.com</span
+                                                ></span
+                                            ><span class="stamp warn"
+                                                >STALE</span
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-head">
+                                        <span>Notifier</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="field">
+                                            <div class="select">
+                                                <span
+                                                    >IDFC card push
+                                                    <span class="muted"
+                                                        >· ntfy</span
+                                                    ></span
+                                                ><span class="caret">▾</span>
+                                            </div>
+                                            <div class="hint">
+                                                Delivered by the payload on the
+                                                Delivery tab.
+                                            </div>
+                                        </div>
+                                        <button class="btn sm quiet">
+                                            New notifier
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel" data-panel="p-conditions" hidden>
+                            <div class="card">
+                                <div class="card-body">
+                                    <div
+                                        class="seg"
+                                        style="margin-bottom: 14px"
+                                    >
+                                        <span class="on">ALL</span
+                                        ><span>ANY</span>
+                                    </div>
+                                    <div class="field">
+                                        <div
+                                            style="
+                                                display: flex;
+                                                gap: 8px;
+                                                align-items: center;
+                                            "
+                                        >
+                                            <span
+                                                class="select"
+                                                style="min-width: 120px"
+                                                >From<span class="caret"
+                                                    >▾</span
+                                                ></span
+                                            >
+                                            <span
+                                                class="select"
+                                                style="min-width: 130px"
+                                                >ends with<span class="caret"
+                                                    >▾</span
+                                                ></span
+                                            >
+                                            <input
+                                                class="input"
+                                                style="flex: 1"
+                                                value="@idfcfirstbank.com"
+                                            />
+                                            <button class="btn sm quiet">
+                                                ✕
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="field">
+                                        <div
+                                            style="
+                                                display: flex;
+                                                gap: 8px;
+                                                align-items: center;
+                                            "
+                                        >
+                                            <span
+                                                class="select"
+                                                style="min-width: 120px"
+                                                >Subject<span class="caret"
+                                                    >▾</span
+                                                ></span
+                                            >
+                                            <span
+                                                class="select"
+                                                style="min-width: 130px"
+                                                >contains<span class="caret"
+                                                    >▾</span
+                                                ></span
+                                            >
+                                            <input
+                                                class="input"
+                                                style="flex: 1"
+                                                value="transaction"
+                                            />
+                                            <button class="btn sm quiet">
+                                                ✕
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <button class="btn sm">
+                                        + Add condition
+                                    </button>
+                                    <div class="hint" style="margin-top: 16px">
+                                        Matches when from ends with
+                                        @idfcfirstbank.com AND subject contains
+                                        transaction. Matching is
+                                        case-insensitive; to and cc match any
+                                        recipient.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel" data-panel="p-fields" hidden>
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="field">
+                                        <div
+                                            style="
+                                                display: flex;
+                                                gap: 10px;
+                                                align-items: center;
+                                            "
+                                        >
+                                            <input
+                                                class="input"
+                                                style="width: 190px"
+                                                value="amount"
+                                            />
+                                            <span
+                                                class="muted num"
+                                                style="font-size: 12px"
+                                                >string</span
+                                            >
+                                            <button class="btn sm quiet">
+                                                ✕
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="field">
+                                        <div
+                                            style="
+                                                display: flex;
+                                                gap: 10px;
+                                                align-items: center;
+                                            "
+                                        >
+                                            <input
+                                                class="input"
+                                                style="width: 190px"
+                                                value="card_last4"
+                                            />
+                                            <span
+                                                class="muted num"
+                                                style="font-size: 12px"
+                                                >string</span
+                                            >
+                                            <button class="btn sm quiet">
+                                                ✕
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="field">
+                                        <div
+                                            style="
+                                                display: flex;
+                                                gap: 10px;
+                                                align-items: center;
+                                            "
+                                        >
+                                            <input
+                                                class="input"
+                                                style="width: 190px"
+                                                value="merchant"
+                                            />
+                                            <span
+                                                class="muted num"
+                                                style="font-size: 12px"
+                                                >string</span
+                                            >
+                                            <button class="btn sm quiet">
+                                                ✕
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="field">
+                                        <div
+                                            style="
+                                                display: flex;
+                                                gap: 10px;
+                                                align-items: center;
+                                            "
+                                        >
+                                            <input
+                                                class="input"
+                                                style="width: 190px"
+                                                value="posted_on"
+                                            />
+                                            <span
+                                                class="muted num"
+                                                style="font-size: 12px"
+                                                >string</span
+                                            >
+                                            <button class="btn sm quiet">
+                                                ✕
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <button class="btn sm">+ Add field</button>
+                                    <div class="hint" style="margin-top: 14px">
+                                        Declaration order is the document's key
+                                        order. Adding a field marks both
+                                        templates incomplete until it is mapped.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel" data-panel="p-templates" hidden>
+                            <div class="card">
+                                <div class="attn">
+                                    <div class="attn-item">
+                                        <span class="grow">
+                                            <span style="font-size: 14px"
+                                                >IDFC v2</span
+                                            ><br />
+                                            <span
+                                                class="num muted"
+                                                style="font-size: 11.5px"
+                                                >maps 4 fields · matched 12
+                                                times · last 29 Nov 12:04</span
+                                            >
+                                        </span>
+                                        <span class="stamp warn">TIED</span>
+                                        <button class="btn sm">Edit</button>
+                                    </div>
+                                    <div class="attn-item">
+                                        <span class="grow">
+                                            <span style="font-size: 14px"
+                                                >IDFC v1</span
+                                            ><br />
+                                            <span
+                                                class="num muted"
+                                                style="font-size: 11.5px"
+                                                >maps 4 fields · matched 40
+                                                times · last 28 Nov 19:22</span
+                                            >
+                                        </span>
+                                        <button class="btn sm">Edit</button>
+                                    </div>
+                                </div>
+                                <div
+                                    class="card-foot"
+                                    style="justify-content: space-between"
+                                >
+                                    <span class="hint"
+                                        >A parser does not run with zero
+                                        complete templates.</span
+                                    >
+                                    <button class="btn solid sm">
+                                        Teach template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel" data-panel="p-delivery" hidden>
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="field">
+                                        <span class="label">Notifier</span>
+                                        <div class="select">
+                                            <span
+                                                >IDFC card push
+                                                <span class="muted"
+                                                    >· ntfy · ntfy.sh</span
+                                                ></span
+                                            ><span class="caret">▾</span>
+                                        </div>
+                                    </div>
+                                    <div class="field">
+                                        <span class="label">Payload</span>
+                                        <pre class="editor">{
+  <span class="k">"title"</span>: "<span class="ph">{{parser.name}}</span>",
+  <span class="k">"message"</span>: "<span class="ph">{{message.subject}}</span>",
+  <span class="k">"priority"</span>: 3,
+  <span class="k">"tags"</span>: ["email"]
+}</pre>
+                                        <div class="chips">
+                                            <span class="chip"
+                                                >{{message.id}}</span
+                                            >
+                                            <span class="chip"
+                                                >{{message.subject}}</span
+                                            >
+                                            <span class="chip">{{data}}</span>
+                                            <span class="chip"
+                                                >{{data.amount}}</span
+                                            >
+                                            <span class="chip"
+                                                >{{data.merchant}}</span
+                                            >
+                                        </div>
+                                        <div class="hint">
+                                            A placeholder alone inside quotes
+                                            injects a JSON string; {{data}}
+                                            injects the whole object.
+                                        </div>
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn sm">
+                                            Preview with a real match
+                                        </button>
+                                        <button class="btn sm quiet">
+                                            Reset to default
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── TEACH ─────────── -->
+                    <section class="screen" data-screen="teach" hidden>
+                        <div class="eyebrow">
+                            Parsers / IDFC card spend / New template
+                        </div>
+                        <div class="headrow">
+                            <h1>Teach a template</h1>
+                            <div class="actions">
+                                <span class="stamp warn">UNSAVED</span>
+                                <button class="btn">Preview</button>
+                                <button class="btn solid">Save</button>
+                            </div>
+                        </div>
+                        <div class="sub">
+                            Select a value in the email, then choose the field
+                            it belongs to.
+                        </div>
+
+                        <div class="split wide">
+                            <div class="card">
+                                <div class="msghead">
+                                    <span class="k">From</span
+                                    ><span class="addr"
+                                        >alerts@idfcfirstbank.com</span
+                                    >
+                                    <span class="k">Subject</span
+                                    ><span
+                                        >Transaction alert for your Credit
+                                        Card</span
+                                    >
+                                    <span class="k">Received</span
+                                    ><span class="addr"
+                                        >29 Nov 2026, 11:14</span
+                                    >
+                                </div>
+                                <div class="body">
+                                    Your transaction was successful! INR
+                                    <mark>569.00</mark
+                                    ><span class="hl-label">amount</span> was
+                                    spent using your IDFC FIRST Bank Credit Card
+                                    ending XX<mark>2483</mark
+                                    ><span class="hl-label">card_last4</span> at
+                                    <mark>FRESHTOHOME FOODS PRIV</mark
+                                    ><span class="hl-label">merchant</span> on
+                                    <mark>29 NOV 2026</mark
+                                    ><span class="hl-label">posted_on</span> at
+                                    11:14 AM. Available Limit: INR 188658.88
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="field">
+                                            <span class="label"
+                                                >Template name</span
+                                            >
+                                            <input
+                                                class="input"
+                                                style="width: 100%"
+                                                value="IDFC v3"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-head">
+                                        <span>Fields</span><span>4 of 4</span>
+                                    </div>
+                                    <div class="checklist">
+                                        <div class="check">
+                                            <span class="tick">✓</span
+                                            ><span class="key">amount</span
+                                            ><span class="val">569.00</span>
+                                        </div>
+                                        <div class="check">
+                                            <span class="tick">✓</span
+                                            ><span class="key">card_last4</span
+                                            ><span class="val">2483</span>
+                                        </div>
+                                        <div class="check">
+                                            <span class="tick">✓</span
+                                            ><span class="key">merchant</span
+                                            ><span class="val"
+                                                >FRESHTOHOME FOODS PRIV</span
+                                            >
+                                        </div>
+                                        <div class="check">
+                                            <span class="tick">✓</span
+                                            ><span class="key">posted_on</span
+                                            ><span class="val"
+                                                >29 NOV 2026</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="card-foot">
+                                        <span
+                                            class="hint"
+                                            style="margin-right: auto"
+                                            >All fields mapped</span
+                                        >
+                                        <button class="btn sm quiet">
+                                            Clear all
+                                        </button>
+                                        <button class="btn solid sm">
+                                            Save template
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-head">
+                                        <span>Pending example</span>
+                                    </div>
+                                    <div class="checklist">
+                                        <div class="check pending">
+                                            <span class="tick">—</span
+                                            ><span class="key">merchant</span
+                                            ><span class="val">pending</span>
+                                        </div>
+                                        <div class="check pending">
+                                            <span class="tick">—</span
+                                            ><span class="key">posted_on</span
+                                            ><span class="val">pending</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="card-foot"
+                                        style="justify-content: space-between"
+                                    >
+                                        <span class="hint"
+                                            >2 fields still pending</span
+                                        >
+                                        <button class="btn solid sm" disabled>
+                                            Save template
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── MATCHES ─────────── -->
+                    <section class="screen" data-screen="matches" hidden>
+                        <div class="eyebrow">Pipeline</div>
+                        <div class="headrow">
+                            <h1>Matches</h1>
+                            <div class="actions">
+                                <button class="btn">Refresh</button>
+                            </div>
+                        </div>
+                        <div class="sub">
+                            4 matched today · 1 failed · last updated 12s ago
+                        </div>
+
+                        <div
+                            class="actions"
+                            style="margin-bottom: 14px; flex-wrap: wrap"
+                        >
+                            <div class="seg">
+                                <span class="on">All</span><span>Matched</span
+                                ><span>Failed</span>
+                            </div>
+                            <input
+                                class="input"
+                                placeholder="Search subject or sender"
+                            />
+                            <span class="select"
+                                >All parsers<span class="caret">▾</span></span
+                            >
+                            <span class="select"
+                                >Last 7 days<span class="caret">▾</span></span
+                            >
+                        </div>
+
+                        <div class="card">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width: 74px">Time</th>
+                                        <th>Subject</th>
+                                        <th class="hide-sm">From</th>
+                                        <th class="hide-sm">Parser</th>
+                                        <th class="right">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="rowlink">
+                                        <td class="num muted">12:04</td>
+                                        <td>
+                                            <span class="trunc"
+                                                >INR 569.00 was spent using your
+                                                IDFC FIRST Bank Credit
+                                                Card…</span
+                                            >
+                                        </td>
+                                        <td class="addr hide-sm">
+                                            <span class="trunc"
+                                                >alerts@idfcfirstbank.com</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">
+                                            IDFC card spend
+                                        </td>
+                                        <td class="right">
+                                            <span class="stamp ok"
+                                                >DELIVERED</span
+                                            >
+                                        </td>
+                                    </tr>
+                                    <tr class="rowlink">
+                                        <td class="num muted">11:02</td>
+                                        <td>
+                                            <span class="trunc"
+                                                >Salary credited to your
+                                                account</span
+                                            >
+                                        </td>
+                                        <td class="addr hide-sm">
+                                            <span class="trunc"
+                                                >alerts@hdfcbank.com</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">
+                                            HDFC salary
+                                        </td>
+                                        <td class="right">
+                                            <span class="stamp ok"
+                                                >DELIVERED</span
+                                            >
+                                            <span class="stamp warn">TIED</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="rowlink">
+                                        <td class="num muted">09:48</td>
+                                        <td>
+                                            <span class="trunc"
+                                                >Your card statement is
+                                                ready</span
+                                            >
+                                        </td>
+                                        <td class="addr hide-sm">
+                                            <span class="trunc"
+                                                >statements@idfcfirstbank.com</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">
+                                            IDFC card spend
+                                        </td>
+                                        <td class="right">
+                                            <span class="stamp fail"
+                                                >FAILED EXTRACTION</span
+                                            >
+                                        </td>
+                                    </tr>
+                                    <tr class="rowlink">
+                                        <td class="num muted">08:15</td>
+                                        <td>
+                                            <span class="trunc"
+                                                >INR 1,299.00 was spent at
+                                                SWIGGY</span
+                                            >
+                                        </td>
+                                        <td class="addr hide-sm">
+                                            <span class="trunc"
+                                                >alerts@idfcfirstbank.com</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">
+                                            IDFC card spend
+                                        </td>
+                                        <td class="right">
+                                            <span class="stamp warn"
+                                                >RETRYING</span
+                                            >
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="card-foot">
+                                <span class="btn sm quiet">‹ Prev</span
+                                ><span>Page 1 of 2</span
+                                ><span class="btn sm">Next ›</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── MATCH DETAIL ─────────── -->
+                    <section class="screen" data-screen="match" hidden>
+                        <div class="eyebrow">‹ Matches</div>
+                        <div class="headrow">
+                            <h1 style="font-size: 24px">
+                                INR 569.00 was spent using your IDFC FIRST Bank
+                                Credit Card ending XX2483
+                            </h1>
+                            <div class="actions">
+                                <span class="stamp ok">DELIVERED</span
+                                ><span class="stamp warn">TIED</span>
+                            </div>
+                        </div>
+                        <div class="sub">
+                            IDFC card spend · template IDFC v2 · 29 Nov 2026,
+                            12:04
+                        </div>
+
+                        <div class="split wide">
+                            <div>
+                                <div class="card">
+                                    <div class="card-head">
+                                        <span>Document</span
+                                        ><span class="link">Copy</span>
+                                    </div>
+                                    <pre class="json"><span class="p">{</span>
+  <span class="k">"amount"</span>: "569.00",
+  <span class="k">"card_last4"</span>: "2483",
+  <span class="k">"merchant"</span>: "FRESHTOHOME FOODS PRIV",
+  <span class="k">"posted_on"</span>: "29 NOV 2026"
+<span class="p">}</span></pre>
+                                    <div
+                                        class="card-body"
+                                        style="
+                                            border-top: 1px solid var(--rule);
+                                            display: flex;
+                                            gap: 10px;
+                                            align-items: center;
+                                        "
+                                    >
+                                        <i class="warnmark">!</i>
+                                        <span style="flex: 1; font-size: 12.5px"
+                                            >2 templates matched this message.
+                                            The newest was delivered.</span
+                                        >
+                                        <button class="btn sm">Compare</button>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-head">
+                                        <span>Message</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div
+                                            class="msghead"
+                                            style="padding: 0; border: 0"
+                                        >
+                                            <span class="k">From</span
+                                            ><span class="addr"
+                                                >alerts@idfcfirstbank.com</span
+                                            >
+                                            <span class="k">To</span
+                                            ><span class="addr"
+                                                >me@example.com</span
+                                            >
+                                            <span class="k">Received</span
+                                            ><span class="addr"
+                                                >29 Nov 2026, 11:14</span
+                                            >
+                                            <span class="k">Mailbox</span
+                                            ><span>HDFC primary</span>
+                                        </div>
+                                        <div
+                                            class="hint"
+                                            style="margin-top: 12px"
+                                        >
+                                            Bodies are never stored; opening
+                                            this fetches it again.
+                                        </div>
+                                        <button
+                                            class="btn sm"
+                                            style="margin-top: 10px"
+                                        >
+                                            Open the email
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="card">
+                                    <div class="card-head">
+                                        <span>Delivery</span
+                                        ><span
+                                            class="muted"
+                                            style="
+                                                text-transform: none;
+                                                letter-spacing: 0;
+                                            "
+                                            >ntfy</span
+                                        >
+                                    </div>
+                                    <div
+                                        class="card-body"
+                                        style="padding-bottom: 4px"
+                                    >
+                                        <div style="font-size: 13px">
+                                            IDFC card push
+                                        </div>
+                                        <div class="addr">
+                                            https://ntfy.sh/envelo-idfc
+                                        </div>
+                                    </div>
+                                    <div class="tl">
+                                        <div>
+                                            <span class="t">12:04</span
+                                            ><span class="code ok-text"
+                                                >200</span
+                                            ><span class="note">128ms</span>
+                                        </div>
+                                        <div>
+                                            <span class="t">12:04</span
+                                            ><span class="code fail-text"
+                                                >500</span
+                                            ><span class="note"
+                                                >retry in 1m</span
+                                            >
+                                        </div>
+                                        <div>
+                                            <span class="t">12:09</span
+                                            ><span class="code ok-text"
+                                                >200</span
+                                            ><span class="note">96ms</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="card-foot"
+                                        style="justify-content: space-between"
+                                    >
+                                        <span class="hint"
+                                            >Idempotency key
+                                            <span class="num"
+                                                >0193f2…</span
+                                            ></span
+                                        >
+                                        <button class="btn sm">Retry</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── MATCH FAILED ─────────── -->
+                    <section class="screen" data-screen="match-failed" hidden>
+                        <div class="eyebrow">‹ Matches</div>
+                        <div class="headrow">
+                            <h1 style="font-size: 24px">
+                                Your card statement is ready
+                            </h1>
+                            <div class="actions">
+                                <span class="stamp fail"
+                                    >FAILED EXTRACTION</span
+                                >
+                            </div>
+                        </div>
+                        <div class="sub">
+                            IDFC card spend · 29 Nov 2026, 09:48
+                        </div>
+
+                        <div class="band-err">
+                            <span class="tag">EXTRACT</span>
+                            <span class="grow"
+                                >No template filled every field. The newest
+                                template expected “ was spent using your ”,
+                                which this message does not contain.</span
+                            >
+                            <button class="btn sm">Teach a template</button>
+                        </div>
+
+                        <div class="split">
+                            <div class="card">
+                                <div class="card-head">
+                                    <span>Diagnostics</span>
+                                </div>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Template</th>
+                                            <th>Failed at</th>
+                                            <th>Anchor not found</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>IDFC v2</td>
+                                            <td class="num">amount</td>
+                                            <td class="addr">
+                                                “ was spent using your ”
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>IDFC v1</td>
+                                            <td class="num">card_last4</td>
+                                            <td class="addr">“ ending XX ”</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div
+                                    class="card-foot"
+                                    style="justify-content: space-between"
+                                >
+                                    <span class="hint"
+                                        >The envelope is kept. The body was
+                                        fetched, used and discarded.</span
+                                    >
+                                    <button class="btn solid sm">
+                                        Teach a template from this email
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-head">
+                                    <span>Message</span>
+                                </div>
+                                <div class="card-body">
+                                    <div
+                                        class="msghead"
+                                        style="padding: 0; border: 0"
+                                    >
+                                        <span class="k">From</span
+                                        ><span class="addr"
+                                            >statements@idfcfirstbank.com</span
+                                        >
+                                        <span class="k">Subject</span
+                                        ><span
+                                            >Your card statement is ready</span
+                                        >
+                                    </div>
+                                    <div class="hint" style="margin-top: 12px">
+                                        Open the email to see the body and teach
+                                        from it.
+                                    </div>
+                                    <button
+                                        class="btn sm"
+                                        style="margin-top: 10px"
+                                    >
+                                        Open the email
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── MAIL ─────────── -->
+                    <section class="screen" data-screen="mail" hidden>
+                        <div class="eyebrow">Mailboxes</div>
+                        <div class="headrow">
+                            <h1>Mail</h1>
+                            <div class="actions">
+                                <button class="btn">Poll all</button>
+                            </div>
+                        </div>
+                        <div class="sub">
+                            Envelopes only — bodies are fetched when you open
+                            them.
+                        </div>
+
+                        <div class="actions" style="margin-bottom: 14px">
+                            <span class="select"
+                                >All mailboxes<span class="caret">▾</span></span
+                            >
+                            <input
+                                class="input"
+                                placeholder="Search subject or sender"
+                            />
+                            <span class="select"
+                                >Last 7 days<span class="caret">▾</span></span
+                            >
+                        </div>
+
+                        <div class="card">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width: 150px">Received</th>
+                                        <th class="hide-sm">From</th>
+                                        <th>Subject</th>
+                                        <th class="hide-sm">Mailbox</th>
+                                        <th class="right">Matches</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="rowlink">
+                                        <td class="num muted">29 Nov 11:14</td>
+                                        <td class="addr hide-sm">
+                                            <span class="trunc"
+                                                >alerts@idfcfirstbank.com</span
+                                            >
+                                        </td>
+                                        <td>
+                                            <span class="trunc"
+                                                >Transaction alert for your
+                                                Credit Card</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">
+                                            HDFC primary
+                                        </td>
+                                        <td class="right num">2</td>
+                                    </tr>
+                                    <tr class="rowlink">
+                                        <td class="num muted">29 Nov 09:48</td>
+                                        <td class="addr hide-sm">
+                                            <span class="trunc"
+                                                >statements@idfcfirstbank.com</span
+                                            >
+                                        </td>
+                                        <td>
+                                            <span class="trunc"
+                                                >Your card statement is
+                                                ready</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">
+                                            HDFC primary
+                                        </td>
+                                        <td class="right num">1</td>
+                                    </tr>
+                                    <tr class="rowlink">
+                                        <td class="num muted">29 Nov 08:02</td>
+                                        <td class="addr hide-sm">
+                                            <span class="trunc"
+                                                >newsletter@designweekly.com</span
+                                            >
+                                        </td>
+                                        <td>
+                                            <span class="trunc"
+                                                >Issue 412 — the one about type
+                                                scales</span
+                                            >
+                                        </td>
+                                        <td class="muted hide-sm">Fastmail</td>
+                                        <td class="right muted">—</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="card-foot">
+                                <span class="btn sm quiet">‹ Prev</span
+                                ><span>Page 1 of 4</span
+                                ><span class="btn sm">Next ›</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── MESSAGE ─────────── -->
+                    <section class="screen" data-screen="message" hidden>
+                        <div class="eyebrow">‹ Mail</div>
+                        <div class="headrow">
+                            <h1 style="font-size: 24px">
+                                Transaction alert for your Credit Card
+                            </h1>
+                            <div class="actions">
+                                <button class="btn">Open match</button>
+                                <button class="btn solid">
+                                    Teach a template
+                                </button>
+                            </div>
+                        </div>
+                        <div class="sub">HDFC primary · 29 Nov 2026, 11:14</div>
+
+                        <div class="card">
+                            <div class="msghead">
+                                <span class="k">From</span
+                                ><span class="addr"
+                                    >alerts@idfcfirstbank.com</span
+                                >
+                                <span class="k">To</span
+                                ><span class="addr">me@example.com</span>
+                                <span class="k">Cc</span
+                                ><span class="addr muted">—</span>
+                                <span class="k">Subject</span
+                                ><span
+                                    >Transaction alert for your Credit
+                                    Card</span
+                                >
+                                <span class="k">Mailbox</span
+                                ><span>HDFC primary · INBOX</span>
+                            </div>
+                            <div class="body" style="max-width: none">
+                                Your transaction was successful! INR 569.00 was
+                                spent using your IDFC FIRST Bank Credit Card
+                                ending XX2483 at FRESHTOHOME FOODS PRIV on 29
+                                NOV 2026 at 11:14 AM. Available Limit: INR
+                                188658.88
+                            </div>
+                            <div
+                                class="card-foot"
+                                style="justify-content: flex-start"
+                            >
+                                <span class="hint"
+                                    >Fetched live from the server · not
+                                    stored</span
+                                >
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── MAILBOXES ─────────── -->
+                    <section class="screen" data-screen="mailboxes" hidden>
+                        <div class="eyebrow">Configure</div>
+                        <div class="headrow">
+                            <h1>Mailboxes</h1>
+                            <div class="actions">
+                                <button class="btn solid">Add mailbox</button>
+                            </div>
+                        </div>
+                        <div class="sub">2 configured · 1 error</div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <span
+                                    >HDFC primary
+                                    <span class="stamp ok">OK</span></span
+                                >
+                                <span class="sw on"></span>
+                            </div>
+                            <div class="card-body">
+                                <div
+                                    class="num"
+                                    style="
+                                        font-size: 12.5px;
+                                        color: var(--soft);
+                                    "
+                                >
+                                    imap.hdfcbank.com · me@example.com
+                                </div>
+                                <div class="hint" style="margin-top: 6px">
+                                    every 5m · last poll 12s ago · 412 messages
+                                    stored
+                                </div>
+                                <div class="actions" style="margin-top: 14px">
+                                    <button class="btn sm">Poll now</button>
+                                    <button class="btn sm quiet">Test</button>
+                                    <button class="btn sm quiet">Edit</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <span
+                                    >Work
+                                    <span class="stamp fail">ERROR</span></span
+                                >
+                                <span class="sw on"></span>
+                            </div>
+                            <div class="card-body">
+                                <div
+                                    class="num"
+                                    style="
+                                        font-size: 12.5px;
+                                        color: var(--soft);
+                                    "
+                                >
+                                    imap.company.com · me@company.com
+                                </div>
+                                <div class="hint" style="margin-top: 6px">
+                                    every 15m · last poll 6m ago · 88 messages
+                                    stored
+                                </div>
+                                <div class="err-text" style="margin-top: 10px">
+                                    Mailbox refused the login (IMAP auth failed)
+                                    — check the app password.
+                                </div>
+                                <div class="actions" style="margin-top: 14px">
+                                    <button class="btn sm">Test</button>
+                                    <button class="btn sm quiet">Edit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── NOTIFIERS ─────────── -->
+                    <section class="screen" data-screen="notifiers" hidden>
+                        <div class="eyebrow">Configure</div>
+                        <div class="headrow">
+                            <h1>Notifiers</h1>
+                            <div class="actions">
+                                <button class="btn solid">Add notifier</button>
+                            </div>
+                        </div>
+                        <div class="sub">2 configured</div>
+
+                        <div class="card">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Kind</th>
+                                        <th class="hide-sm">Endpoint</th>
+                                        <th class="right">On</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>IDFC card push</td>
+                                        <td>
+                                            <span class="stamp mute">NTFY</span>
+                                        </td>
+                                        <td class="addr hide-sm">
+                                            ntfy.sh / envelo-idfc
+                                        </td>
+                                        <td class="right">
+                                            <span class="sw on"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td
+                                            colspan="4"
+                                            style="background: var(--sunk)"
+                                        >
+                                            <div
+                                                style="
+                                                    display: flex;
+                                                    gap: 10px;
+                                                    align-items: center;
+                                                    padding: 4px 0;
+                                                "
+                                            >
+                                                <span
+                                                    class="num"
+                                                    style="font-size: 12px"
+                                                    >POST
+                                                    https://ntfy.sh/envelo-idfc</span
+                                                >
+                                                <span class="stamp ok"
+                                                    >200</span
+                                                >
+                                                <span class="hint">128ms</span>
+                                                <span style="flex: 1"></span>
+                                                <button class="btn sm quiet">
+                                                    Dismiss
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ledger webhook</td>
+                                        <td>
+                                            <span class="stamp mute"
+                                                >WEBHOOK</span
+                                            >
+                                        </td>
+                                        <td class="addr hide-sm">
+                                            https://api.example.com/inbox/spend
+                                        </td>
+                                        <td class="right">
+                                            <span class="sw on"></span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div
+                                class="card-foot"
+                                style="justify-content: flex-start; gap: 8px"
+                            >
+                                <button class="btn sm">Send test</button>
+                                <button class="btn sm quiet">Edit</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── SETTINGS ─────────── -->
+                    <section class="screen" data-screen="settings" hidden>
+                        <div class="eyebrow">Configure</div>
+                        <div class="headrow"><h1>Settings</h1></div>
+                        <div class="sub">One account, one pipeline.</div>
+
+                        <div class="card">
+                            <div class="card-head"><span>Account</span></div>
+                            <div class="card-body">
+                                <div class="field">
+                                    <span class="label">Username</span>
+                                    <div class="num" style="font-size: 13px">
+                                        mohan
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <span class="label">Password</span>
+                                    <button class="btn sm">
+                                        Change password
+                                    </button>
+                                    <div class="hint">
+                                        Changing it signs out every other
+                                        session.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head"><span>Retention</span></div>
+                            <div class="card-body">
+                                <div class="field">
+                                    <span class="label"
+                                        >Keep messages and matches for</span
+                                    >
+                                    <div
+                                        style="
+                                            display: flex;
+                                            align-items: center;
+                                            gap: 10px;
+                                        "
+                                    >
+                                        <input
+                                            class="input"
+                                            style="width: 90px"
+                                            value="30"
+                                        />
+                                        <span class="muted">days</span>
+                                        <span style="flex: 1"></span>
+                                        <button class="btn sm quiet" disabled>
+                                            Save
+                                        </button>
+                                    </div>
+                                    <div class="hint">
+                                        Bodies are never stored. This bounds the
+                                        envelope and match history; delivered
+                                        documents older than this disappear with
+                                        their matches.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head"><span>About</span></div>
+                            <div class="card-body">
+                                <div
+                                    class="msghead"
+                                    style="padding: 0; border: 0"
+                                >
+                                    <span class="k">Version</span
+                                    ><span class="num">0.1.0</span>
+                                    <span class="k">Schema</span
+                                    ><span class="num">000001</span>
+                                    <span class="k">Instance</span
+                                    ><span class="addr"
+                                        >http://localhost:8080</span
+                                    >
+                                </div>
+                                <div class="hint" style="margin-top: 12px">
+                                    Envelo reads IMAP mail only. It never sends,
+                                    moves, flags or deletes anything in a
+                                    mailbox.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── SETUP ─────────── -->
+                    <section class="screen" data-screen="setup" hidden>
+                        <div class="centre">
+                            <div class="authcard">
+                                <div class="brand">
+                                    <i class="mark"></i><span>Envelo</span>
+                                </div>
+                                <div class="eyebrow">First run</div>
+                                <h1 style="font-size: 26px; margin: 8px 0 6px">
+                                    Create your operator account
+                                </h1>
+                                <div class="sub">
+                                    This account is the only way into this
+                                    instance.
+                                </div>
+                                <div class="field">
+                                    <span class="label">Username</span>
+                                    <input
+                                        class="input"
+                                        style="width: 100%"
+                                        value="mohan"
+                                    />
+                                </div>
+                                <div class="field">
+                                    <span class="label">Password</span>
+                                    <input
+                                        class="input"
+                                        style="width: 100%"
+                                        value="••••••••••••"
+                                    />
+                                    <div class="hint">
+                                        12 characters minimum
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <span class="label">Confirm password</span>
+                                    <input
+                                        class="input"
+                                        style="width: 100%"
+                                        value="••••••••••••"
+                                    />
+                                </div>
+                                <button
+                                    class="btn solid"
+                                    style="width: 100%; justify-content: center"
+                                >
+                                    Create account
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ─────────── LOGIN ─────────── -->
+                    <section class="screen" data-screen="login" hidden>
+                        <div class="centre">
+                            <div class="authcard">
+                                <div class="brand">
+                                    <i class="mark"></i><span>Envelo</span>
+                                </div>
+                                <div class="eyebrow">Sign in</div>
+                                <h1 style="font-size: 26px; margin: 8px 0 6px">
+                                    Welcome back
+                                </h1>
+                                <div class="sub">
+                                    One account, one pipeline.
+                                </div>
+                                <div class="field">
+                                    <span class="label">Username</span>
+                                    <input
+                                        class="input"
+                                        style="width: 100%"
+                                        value="mohan"
+                                    />
+                                </div>
+                                <div class="field">
+                                    <span class="label">Password</span>
+                                    <input
+                                        class="input"
+                                        style="width: 100%"
+                                        value="••••••••••••"
+                                    />
+                                </div>
+                                <div class="band-err" style="display: none">
+                                    <span class="tag">401</span
+                                    ><span class="grow"
+                                        >Incorrect username or password</span
+                                    >
+                                </div>
+                                <button
+                                    class="btn solid"
+                                    style="width: 100%; justify-content: center"
+                                >
+                                    Sign in
+                                </button>
+                                <div
+                                    class="hint"
+                                    style="margin-top: 16px; text-align: center"
+                                >
+                                    Set up is complete on this instance.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+                <nav class="mbar">
+                    <a href="#" class="active">Overview</a>
+                    <a href="#">Parsers</a>
+                    <a href="#">Matches</a>
+                    <a href="#">Mail</a>
+                    <a href="#">More</a>
+                </nav>
+
+                <!-- overlays -->
+                <div class="scrim" id="mailbox-modal">
+                    <div class="modal">
+                        <div class="modal-head">
+                            <span>Add mailbox</span><span class="muted">✕</span>
+                        </div>
+                        <div class="tabs" style="margin: 0; padding: 0 10px">
+                            <button class="active">Connection</button>
+                            <button>Folders</button>
+                            <button>Schedule</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="field">
+                                <span class="label">Label</span>
+                                <input
+                                    class="input"
+                                    style="width: 100%"
+                                    value="HDFC primary"
+                                />
+                            </div>
+                            <div style="display: flex; gap: 12px">
+                                <div class="field" style="flex: 1">
+                                    <span class="label">Host</span>
+                                    <input
+                                        class="input"
+                                        style="width: 100%"
+                                        value="imap.hdfcbank.com"
+                                    />
+                                </div>
+                                <div class="field" style="width: 96px">
+                                    <span class="label">Port</span>
+                                    <input
+                                        class="input"
+                                        style="width: 100%"
+                                        value="993"
+                                    />
+                                </div>
+                            </div>
+                            <div class="field">
+                                <span class="label">TLS</span>
+                                <div class="select" style="width: 100%">
+                                    <span>Implicit TLS</span
+                                    ><span class="caret">▾</span>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <span class="label">Username</span>
+                                <input
+                                    class="input"
+                                    style="width: 100%"
+                                    value="me@example.com"
+                                />
+                            </div>
+                            <div class="field">
+                                <span class="label">Password</span>
+                                <input
+                                    class="input"
+                                    style="width: 100%"
+                                    value="••••••••2483"
+                                />
+                                <div class="hint">
+                                    Stored encrypted. Never shown again.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-foot">
+                            <button class="btn">Test connection</button>
+                            <span class="grow"></span>
+                            <button class="btn quiet">Cancel</button>
+                            <button class="btn solid">Save</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrim" id="confirm-modal">
+                    <div class="modal sm">
+                        <div class="modal-head">
+                            <span>Delete “IDFC card spend”?</span
+                            ><span class="muted">✕</span>
+                        </div>
+                        <div class="modal-body">
+                            <div style="font-size: 13px; color: var(--soft)">
+                                Its 2 templates and 96 match records are deleted
+                                too. Stored messages in the selected mailboxes
+                                are not affected.
+                            </div>
+                        </div>
+                        <div class="modal-foot">
+                            <span class="grow"></span>
+                            <button class="btn">Cancel</button>
+                            <button class="btn danger">Delete parser</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrim" id="payload-modal">
+                    <div class="modal lg">
+                        <div class="modal-head">
+                            <span>Payload preview</span
+                            ><span class="muted">✕</span>
+                        </div>
+                        <div class="modal-body">
+                            <div class="split">
+                                <pre class="json" style="border-radius: 8px">{
+  <span class="k">"title"</span>: "IDFC card spend",
+  <span class="k">"message"</span>: "Transaction alert for your Credit Card",
+  <span class="k">"priority"</span>: 3,
+  <span class="k">"tags"</span>: ["email"]
+}</pre>
+                                <div>
+                                    <div
+                                        class="hint"
+                                        style="margin-bottom: 10px"
+                                    >
+                                        Resolved placeholders
+                                    </div>
+                                    <div
+                                        class="checklist"
+                                        style="
+                                            border: 1px solid var(--rule);
+                                            border-radius: 10px;
+                                        "
+                                    >
+                                        <div class="check">
+                                            <span class="key"
+                                                >{{parser.name}}</span
+                                            ><span class="val"
+                                                >IDFC card spend</span
+                                            >
+                                        </div>
+                                        <div class="check">
+                                            <span class="key"
+                                                >{{message.id}}</span
+                                            ><span class="val">0193f2…</span>
+                                        </div>
+                                        <div class="check">
+                                            <span class="key"
+                                                >{{message.subject}}</span
+                                            ><span class="val"
+                                                >Transaction alert…</span
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-foot">
+                            <span class="grow"></span
+                            ><button class="btn quiet">Close</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrim" id="picker-modal">
+                    <div class="modal lg">
+                        <div class="modal-head">
+                            <span>Choose a message to teach from</span
+                            ><span class="muted">✕</span>
+                        </div>
+                        <div class="modal-body">
+                            <input
+                                class="input"
+                                style="width: 100%; margin-bottom: 14px"
+                                placeholder="Search subject or sender"
+                            />
+                            <div class="card" style="margin: 0">
+                                <table>
+                                    <tbody>
+                                        <tr class="rowlink">
+                                            <td
+                                                class="num muted"
+                                                style="width: 140px"
+                                            >
+                                                29 Nov 11:14
+                                            </td>
+                                            <td class="addr">
+                                                <span class="trunc"
+                                                    >alerts@idfcfirstbank.com</span
+                                                >
+                                            </td>
+                                            <td>
+                                                <span class="trunc"
+                                                    >Transaction alert for your
+                                                    Credit Card</span
+                                                >
+                                            </td>
+                                        </tr>
+                                        <tr class="rowlink">
+                                            <td class="num muted">
+                                                29 Nov 09:48
+                                            </td>
+                                            <td class="addr">
+                                                <span class="trunc"
+                                                    >statements@idfcfirstbank.com</span
+                                                >
+                                            </td>
+                                            <td>
+                                                <span class="trunc"
+                                                    >Your card statement is
+                                                    ready</span
+                                                >
+                                            </td>
+                                        </tr>
+                                        <tr class="rowlink">
+                                            <td class="num muted">
+                                                28 Nov 19:22
+                                            </td>
+                                            <td class="addr">
+                                                <span class="trunc"
+                                                    >alerts@idfcfirstbank.com</span
+                                                >
+                                            </td>
+                                            <td>
+                                                <span class="trunc"
+                                                    >INR 1,299.00 was spent at
+                                                    SWIGGY</span
+                                                >
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="modal-foot">
+                            <span class="grow"></span
+                            ><button class="btn quiet">Cancel</button
+                            ><button class="btn solid">Continue</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="toast" id="toast">Copied</div>
+            </div>
+        </div>
+
+        <script>
+            const app = document.getElementById("app");
+            const screens = Array.from(document.querySelectorAll(".screen"));
+            const select = document.getElementById("screens");
+            const railLinks = Array.from(document.querySelectorAll(".nav a"));
+
+            function show(name) {
+                screens.forEach((s) => (s.hidden = s.dataset.screen !== name));
+                app.classList.toggle(
+                    "bare",
+                    name === "setup" || name === "login",
+                );
+                select.value = name;
+                railLinks.forEach((a) =>
+                    a.classList.toggle("active", a.dataset.screen === name),
+                );
+                document.querySelector("main.page").scrollTop = 0;
+            }
+
+            select.addEventListener("change", () => show(select.value));
+            railLinks.forEach((a) =>
+                a.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    show(a.dataset.screen);
+                }),
+            );
+
+            document.querySelectorAll("#ptabs button").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    document
+                        .querySelectorAll("#ptabs button")
+                        .forEach((b) =>
+                            b.classList.toggle("active", b === btn),
+                        );
+                    document
+                        .querySelectorAll(".panel")
+                        .forEach(
+                            (p) =>
+                                (p.hidden =
+                                    p.dataset.panel !== btn.dataset.tab),
+                        );
+                });
+            });
+
+            document.querySelectorAll("[data-open]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    document
+                        .getElementById(btn.dataset.open)
+                        .classList.add("open");
+                });
+            });
+            document.querySelectorAll(".scrim").forEach((scrim) => {
+                scrim.addEventListener("click", (e) => {
+                    if (e.target === scrim) scrim.classList.remove("open");
+                });
+                const close = scrim.querySelector(".modal-head .muted");
+                if (close)
+                    close.addEventListener("click", () =>
+                        scrim.classList.remove("open"),
+                    );
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape")
+                    document
+                        .querySelectorAll(".scrim.open")
+                        .forEach((s) => s.classList.remove("open"));
+            });
+
+            const widthBtn = document.getElementById("width");
+            widthBtn.addEventListener("click", () => {
+                const narrow = app.classList.toggle("narrow");
+                widthBtn.textContent = narrow ? "1440px" : "390px";
+                widthBtn.classList.toggle("on", narrow);
+            });
+        </script>
+    </body>
+</html>

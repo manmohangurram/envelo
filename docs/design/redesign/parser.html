@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en" data-skin="a">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Envelo — parser editor</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="system.css" />
+        <style>
+            body {
+                overflow: hidden;
+            }
+            .app {
+                height: 100vh;
+            }
+            .savebar {
+                position: sticky;
+                bottom: 0;
+                margin: 26px 0 -34px;
+                padding: 12px 0;
+                background: var(--surface);
+                border-top: 1px solid var(--line);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.18);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="demo">
+            <b>Parser editor</b>
+            <button data-skin="a" class="on">A · Nocturne</button>
+            <button data-skin="b">B · Signal</button>
+            <button data-skin="c">C · Mailroom</button>
+            <span class="sep"></span>
+            <a href="overlays.html">Overlays →</a>
+            <a href="flow.html">Flow →</a>
+        </div>
+
+        <div class="shell">
+            <div class="app">
+                <aside class="rail">
+                    <div class="brand"><i></i><span>Envelo</span></div>
+                    <nav class="nav">
+                        <a href="#"><i></i>Overview</a>
+                        <a href="#" class="on"><i></i>Parsers</a>
+                        <a href="#"><i></i>Matches</a>
+                        <a href="#"><i></i>Mail</a>
+                        <div class="grp">Configure</div>
+                        <a href="#"><i></i>Mailboxes</a>
+                        <a href="#"><i></i>Notifiers</a>
+                        <a href="#"><i></i>Settings</a>
+                    </nav>
+                    <div class="userblock">
+                        <span class="avatar">MO</span>
+                        <span class="who"
+                            >mohan<span>local instance</span></span
+                        >
+                        <span class="iconbtn">⋯</span>
+                    </div>
+                </aside>
+
+                <main class="page">
+                    <div class="crumb">Parsers / IDFC card spend</div>
+                    <div class="pgtop">
+                        <div>
+                            <h1 class="h1">IDFC card spend</h1>
+                            <p class="lede">
+                                Watches 2 mailboxes · delivers to ntfy · last
+                                matched 2m ago
+                            </p>
+                        </div>
+                        <div class="side">
+                            <span class="stamp warn">Unsaved</span>
+                            <span class="sw on"></span>
+                            <button class="btn">Test with a message</button>
+                            <button class="btn solid">Save</button>
+                        </div>
+                    </div>
+
+                    <div class="editor2">
+                        <nav class="subnav" id="subnav">
+                            <button data-pane="details">
+                                <span class="d"></span>Details<span class="n"
+                                    >2</span
+                                >
+                            </button>
+                            <button data-pane="conditions" class="warn">
+                                <span class="d"></span>Conditions<span class="n"
+                                    >2</span
+                                >
+                            </button>
+                            <button data-pane="fields" class="on dirty">
+                                <span class="d"></span>Fields<span class="n"
+                                    >4</span
+                                >
+                            </button>
+                            <button data-pane="templates">
+                                <span class="d"></span>Templates<span class="n"
+                                    >2</span
+                                >
+                            </button>
+                            <button data-pane="delivery">
+                                <span class="d"></span>Delivery<span class="n"
+                                    >ntfy</span
+                                >
+                            </button>
+                        </nav>
+
+                        <div>
+                            <!-- details -->
+                            <section data-panel="details" hidden>
+                                <div class="card">
+                                    <div class="card-h">
+                                        <span>Mailboxes watched</span
+                                        ><span class="r">2 selected</span>
+                                    </div>
+                                    <div class="card-b">
+                                        <div class="pick on">
+                                            <span class="box on">✓</span>
+                                            <span class="grow"
+                                                ><span class="name"
+                                                    >HDFC primary</span
+                                                ><br /><span class="host"
+                                                    >imap.hdfcbank.com ·
+                                                    me@example.com</span
+                                                ></span
+                                            >
+                                            <span class="stamp ok">Ok</span>
+                                        </div>
+                                        <div class="pick on">
+                                            <span class="box on">✓</span>
+                                            <span class="grow"
+                                                ><span class="name"
+                                                    >Fastmail</span
+                                                ><br /><span class="host"
+                                                    >imap.fastmail.com ·
+                                                    me@fastmail.com</span
+                                                ></span
+                                            >
+                                            <span class="stamp ok">Ok</span>
+                                        </div>
+                                        <div class="pick">
+                                            <span class="box"></span>
+                                            <span class="grow"
+                                                ><span class="name">Work</span
+                                                ><br /><span class="host"
+                                                    >imap.company.com ·
+                                                    me@company.com</span
+                                                ></span
+                                            >
+                                            <span class="stamp warn"
+                                                >Stale</span
+                                            >
+                                        </div>
+                                        <p
+                                            class="hint"
+                                            style="margin: 10px 0 0"
+                                        >
+                                            A parser only ever reads mail from
+                                            the mailboxes selected here.
+                                        </p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- conditions -->
+                            <section data-panel="conditions" hidden>
+                                <div class="card">
+                                    <div class="card-h">
+                                        <span>When mail matches</span
+                                        ><span class="r">ALL of these</span>
+                                    </div>
+                                    <div class="card-b">
+                                        <div
+                                            class="seg"
+                                            style="margin-bottom: 16px"
+                                        >
+                                            <span class="on">ALL</span
+                                            ><span>ANY</span>
+                                        </div>
+
+                                        <div class="rowfield">
+                                            <span
+                                                class="select"
+                                                style="width: 128px"
+                                                >From<span class="caret"
+                                                    >▾</span
+                                                ></span
+                                            >
+                                            <span
+                                                class="select"
+                                                style="width: 132px"
+                                                >ends with<span class="caret"
+                                                    >▾</span
+                                                ></span
+                                            >
+                                            <input
+                                                class="input grow"
+                                                value="@idfcfirstbank.com"
+                                            />
+                                            <button class="iconbtn">✕</button>
+                                        </div>
+                                        <div class="rowfield">
+                                            <span
+                                                class="select"
+                                                style="width: 128px"
+                                                >Subject<span class="caret"
+                                                    >▾</span
+                                                ></span
+                                            >
+                                            <span
+                                                class="select"
+                                                style="width: 132px"
+                                                >contains<span class="caret"
+                                                    >▾</span
+                                                ></span
+                                            >
+                                            <input
+                                                class="input grow"
+                                                value="transaction"
+                                            />
+                                            <button class="iconbtn">✕</button>
+                                        </div>
+                                        <button
+                                            class="btn sm"
+                                            style="margin-top: 12px"
+                                        >
+                                            + Add condition
+                                        </button>
+
+                                        <div
+                                            class="errband"
+                                            style="margin: 18px 0 0"
+                                        >
+                                            <span class="tag">Reads as</span>
+                                            <span class="grow"
+                                                >Matches when from ends with
+                                                @idfcfirstbank.com
+                                                <b>and</b> subject contains
+                                                transaction. Case-insensitive;
+                                                to and cc match any
+                                                recipient.</span
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- fields -->
+                            <section data-panel="fields">
+                                <div class="statline">
+                                    <div class="s">
+                                        <span>Fields</span><b>4</b>
+                                    </div>
+                                    <div class="s">
+                                        <span>Type</span><b>string</b>
+                                    </div>
+                                    <div class="s">
+                                        <span>Key order</span
+                                        ><b>document order</b>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-h">
+                                        <span>Document keys</span
+                                        ><span class="r">4 declared</span>
+                                    </div>
+                                    <div class="card-b">
+                                        <div class="rowfield">
+                                            <input
+                                                class="input"
+                                                style="max-width: 220px"
+                                                value="amount"
+                                            />
+                                            <span class="chip">string</span>
+                                            <span class="grow"></span>
+                                            <span class="hint"
+                                                >mapped in 2 templates</span
+                                            >
+                                            <button class="iconbtn">✕</button>
+                                        </div>
+                                        <div class="rowfield">
+                                            <input
+                                                class="input"
+                                                style="max-width: 220px"
+                                                value="card_last4"
+                                            />
+                                            <span class="chip">string</span>
+                                            <span class="grow"></span>
+                                            <span class="hint"
+                                                >mapped in 2 templates</span
+                                            >
+                                            <button class="iconbtn">✕</button>
+                                        </div>
+                                        <div class="rowfield">
+                                            <input
+                                                class="input"
+                                                style="max-width: 220px"
+                                                value="merchant"
+                                            />
+                                            <span class="chip">string</span>
+                                            <span class="grow"></span>
+                                            <span class="hint"
+                                                >mapped in 2 templates</span
+                                            >
+                                            <button class="iconbtn">✕</button>
+                                        </div>
+                                        <div class="rowfield">
+                                            <input
+                                                class="input"
+                                                style="max-width: 220px"
+                                                value="posted_on"
+                                            />
+                                            <span class="chip">string</span>
+                                            <span class="grow"></span>
+                                            <span class="hint"
+                                                >mapped in 1 template</span
+                                            >
+                                            <button class="iconbtn">✕</button>
+                                        </div>
+                                        <button
+                                            class="btn sm"
+                                            style="margin-top: 12px"
+                                        >
+                                            + Add field
+                                        </button>
+                                        <p
+                                            class="hint"
+                                            style="margin: 14px 0 0"
+                                        >
+                                            Keys are lowercase with underscores.
+                                            Adding one marks both templates
+                                            incomplete until it is mapped.
+                                        </p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- templates -->
+                            <section data-panel="templates" hidden>
+                                <div class="card">
+                                    <div class="rows">
+                                        <div class="row">
+                                            <div class="grow">
+                                                <div class="t">IDFC v3</div>
+                                                <div class="s">
+                                                    maps all 4 fields · the
+                                                    newest template wins on a
+                                                    tie
+                                                </div>
+                                                <div class="m">
+                                                    matched 12 times · last 29
+                                                    Nov 12:04
+                                                </div>
+                                            </div>
+                                            <span class="stamp warn">Tied</span>
+                                            <button class="btn sm">Edit</button>
+                                        </div>
+                                        <div class="row">
+                                            <div class="grow">
+                                                <div class="t">IDFC v1</div>
+                                                <div class="s">
+                                                    maps all 4 fields · kept for
+                                                    the older wording
+                                                </div>
+                                                <div class="m">
+                                                    matched 40 times · last 28
+                                                    Nov 19:22
+                                                </div>
+                                            </div>
+                                            <button class="btn sm">Edit</button>
+                                        </div>
+                                    </div>
+                                    <div class="card-f">
+                                        <span class="hint"
+                                            >A parser does not run until one
+                                            template maps every field.</span
+                                        >
+                                        <span class="grow"></span>
+                                        <button class="btn solid sm">
+                                            Teach template
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- delivery -->
+                            <section data-panel="delivery" hidden>
+                                <div class="card">
+                                    <div class="card-h">
+                                        <span>Target</span
+                                        ><span class="r">1 notifier</span>
+                                    </div>
+                                    <div class="card-b">
+                                        <div
+                                            class="pick on"
+                                            style="margin-bottom: 0"
+                                        >
+                                            <span class="grow">
+                                                <span class="name"
+                                                    >IDFC card push</span
+                                                ><br />
+                                                <span class="host"
+                                                    >ntfy · ntfy.sh /
+                                                    envelo-idfc</span
+                                                >
+                                            </span>
+                                            <span class="stamp ok">Ok</span>
+                                            <button class="btn sm quiet">
+                                                Change
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-h">
+                                        <span>Payload</span
+                                        ><span class="r"
+                                            >must parse as JSON</span
+                                        >
+                                    </div>
+                                    <div class="card-b">
+                                        <pre class="code">{
+  <span class="k">"title"</span>: "<span class="ph">{{parser.name}}</span>",
+  <span class="k">"message"</span>: "<span class="ph">{{message.subject}}</span>",
+  <span class="k">"priority"</span>: 3,
+  <span class="k">"tags"</span>: ["email"],
+  <span class="k">"data"</span>: <span class="ph">{{data}}</span>
+}</pre>
+                                        <div class="chiprow">
+                                            <span class="chip"
+                                                >{{parser.name}}</span
+                                            >
+                                            <span class="chip"
+                                                >{{message.id}}</span
+                                            >
+                                            <span class="chip"
+                                                >{{message.subject}}</span
+                                            >
+                                            <span class="chip">{{data}}</span>
+                                            <span class="chip"
+                                                >{{data.amount}}</span
+                                            >
+                                        </div>
+                                        <p
+                                            class="hint"
+                                            style="margin: 10px 0 0"
+                                        >
+                                            Click a placeholder to insert it.
+                                            Alone inside quotes it injects a
+                                            string; {{data}} injects the object.
+                                        </p>
+                                    </div>
+                                    <div class="card-f">
+                                        <button class="btn sm">
+                                            Preview with a real match
+                                        </button>
+                                        <button class="btn sm quiet">
+                                            Reset to default
+                                        </button>
+                                        <span class="grow"></span>
+                                        <span class="hint"
+                                            >Hidden keys are not sent</span
+                                        >
+                                    </div>
+                                </div>
+                            </section>
+
+                            <div class="savebar">
+                                <span class="stamp warn">Unsaved</span>
+                                <span class="hint"
+                                    >Fields changed — 4 keys</span
+                                >
+                                <span style="flex: 1"></span>
+                                <button class="btn quiet">Discard</button>
+                                <button class="btn solid">Save parser</button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <script>
+            document.querySelectorAll(".demo [data-skin]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    document.documentElement.dataset.skin = b.dataset.skin;
+                    document
+                        .querySelectorAll(".demo [data-skin]")
+                        .forEach((x) => x.classList.toggle("on", x === b));
+                });
+            });
+
+            const nav = document.getElementById("subnav");
+            const panes = Array.from(document.querySelectorAll("[data-panel]"));
+            nav.querySelectorAll("button").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    nav.querySelectorAll("button").forEach((b) =>
+                        b.classList.toggle("on", b === btn),
+                    );
+                    panes.forEach(
+                        (p) =>
+                            (p.hidden = p.dataset.panel !== btn.dataset.pane),
+                    );
+                });
+            });
+        </script>
+    </body>
+</html>

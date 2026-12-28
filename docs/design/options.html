@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Envelo — UI direction options</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background: #14161a;
+                color: #dfe4ea;
+                font:
+                    400 14px/1.5 "IBM Plex Sans",
+                    system-ui,
+                    sans-serif;
+            }
+            .doc {
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 40px 24px 24px;
+            }
+            .doc h1 {
+                font-family: "Newsreader", Georgia, serif;
+                font-weight: 500;
+                font-size: 30px;
+                margin: 0 0 6px;
+            }
+            .doc p {
+                color: #9aa4b0;
+                font-size: 13px;
+                margin: 0 0 4px;
+                max-width: 78ch;
+            }
+            .doc code {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 12px;
+            }
+
+            /* ---- per-skin tokens ---- */
+            .skin {
+                margin-top: 40px;
+                padding: 32px 24px 40px;
+            }
+            .skin-a {
+                --canvas: #080b10;
+                --card: #111823;
+                --sunk: #0d141d;
+                --ink: #e9eef6;
+                --soft: #a9b6c7;
+                --mute: #8b99ab;
+                --accent: #7dd3fc;
+                --on-accent: #08111a;
+                --ok: #4ade80;
+                --fail: #fb7185;
+                --warn: #fbbf24;
+                --rule: rgba(233, 238, 246, 0.12);
+                --radius-card: 14px;
+                --radius-ctl: 8px;
+                --radius-stamp: 4px;
+                --row: 40px;
+                --serif: "Newsreader", Georgia, serif;
+                --mono: "IBM Plex Mono", ui-monospace, monospace;
+                --title-weight: 500;
+                background: var(--canvas);
+                color: var(--ink);
+            }
+            .skin-b {
+                --canvas: #f5f2ea;
+                --card: #fffdf8;
+                --sunk: #ece7dc;
+                --ink: #1b2430;
+                --soft: #46536b;
+                --mute: #6f7a8a;
+                --accent: #0f6b6b;
+                --on-accent: #ffffff;
+                --ok: #2f7d4f;
+                --fail: #a8323c;
+                --warn: #96650f;
+                --rule: rgba(27, 36, 48, 0.14);
+                --radius-card: 10px;
+                --radius-ctl: 6px;
+                --radius-stamp: 3px;
+                --row: 44px;
+                --serif: "Newsreader", Georgia, serif;
+                --mono: "IBM Plex Mono", ui-monospace, monospace;
+                --title-weight: 500;
+                background: var(--canvas);
+                color: var(--ink);
+            }
+            .skin-c {
+                --canvas: #0a0c0d;
+                --card: #101415;
+                --sunk: #0c0f10;
+                --ink: #d8dee3;
+                --soft: #93a1ad;
+                --mute: #66727c;
+                --accent: #56d4dd;
+                --on-accent: #04252a;
+                --ok: #7ee787;
+                --fail: #ff7b72;
+                --warn: #e3b341;
+                --rule: rgba(216, 222, 227, 0.14);
+                --radius-card: 3px;
+                --radius-ctl: 3px;
+                --radius-stamp: 2px;
+                --row: 32px;
+                --serif: "IBM Plex Sans", system-ui, sans-serif;
+                --mono: "IBM Plex Mono", ui-monospace, monospace;
+                --title-weight: 600;
+                background: var(--canvas);
+                color: var(--ink);
+            }
+
+            /* ---- skin chrome (label + swatches) ---- */
+            .skin-id {
+                display: flex;
+                align-items: baseline;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin-bottom: 4px;
+            }
+            .skin-id b {
+                font-family: var(--serif);
+                font-weight: var(--title-weight);
+                font-size: 22px;
+                letter-spacing: -0.01em;
+            }
+            .skin-id span {
+                color: var(--mute);
+                font-size: 12px;
+            }
+            .skin-note {
+                color: var(--soft);
+                font-size: 13px;
+                max-width: 82ch;
+                margin: 0 0 20px;
+            }
+            .swatches {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-bottom: 28px;
+            }
+            .sw {
+                width: 74px;
+            }
+            .sw i {
+                display: block;
+                height: 34px;
+                border-radius: 6px;
+                border: 1px solid var(--rule);
+            }
+            .sw b {
+                display: block;
+                font: 500 10px var(--mono);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--mute);
+                margin-top: 6px;
+            }
+
+            /* ---- mock screen ---- */
+            .app {
+                max-width: 1060px;
+            }
+            .head {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                gap: 16px;
+                margin-bottom: 22px;
+            }
+            .eyebrow {
+                font:
+                    500 10.5px/1 "IBM Plex Sans",
+                    sans-serif;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--mute);
+            }
+            .title {
+                font-family: var(--serif);
+                font-weight: var(--title-weight);
+                font-size: 32px;
+                line-height: 1.1;
+                letter-spacing: -0.015em;
+                margin: 8px 0 0;
+            }
+            .sub {
+                color: var(--soft);
+                font-size: 13px;
+                margin-top: 8px;
+            }
+            .actions {
+                display: flex;
+                gap: 8px;
+            }
+            .btn {
+                height: 34px;
+                padding: 0 14px;
+                border-radius: 999px;
+                border: 1px solid var(--rule);
+                background: transparent;
+                color: var(--ink);
+                font:
+                    500 13px "IBM Plex Sans",
+                    sans-serif;
+                cursor: pointer;
+            }
+            .btn.solid {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: var(--on-accent);
+                font-weight: 600;
+            }
+            .bar {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                flex-wrap: wrap;
+                margin-bottom: 14px;
+            }
+            .seg {
+                display: inline-flex;
+                border: 1px solid var(--rule);
+                border-radius: 999px;
+                overflow: hidden;
+            }
+            .seg span {
+                padding: 6px 12px;
+                font-size: 12px;
+                color: var(--soft);
+            }
+            .seg .on {
+                background: var(--sunk);
+                color: var(--ink);
+            }
+            .input {
+                height: 32px;
+                min-width: 190px;
+                border: 1px solid var(--rule);
+                border-radius: var(--radius-ctl);
+                background: var(--sunk);
+                color: var(--soft);
+                padding: 0 10px;
+                font:
+                    400 13px "IBM Plex Sans",
+                    sans-serif;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: 1.45fr 1fr;
+                gap: 16px;
+            }
+            .card {
+                background: var(--card);
+                border: 1px solid var(--rule);
+                border-radius: var(--radius-card);
+                overflow: hidden;
+            }
+            .card.scroll {
+                overflow-x: auto;
+            }
+            .card.scroll table {
+                min-width: 520px;
+            }
+            .card-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 16px;
+                border-bottom: 1px solid var(--rule);
+                font:
+                    500 10.5px "IBM Plex Sans",
+                    sans-serif;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--mute);
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            td {
+                height: var(--row);
+                padding: 0 16px;
+                border-bottom: 1px solid var(--rule);
+                font-size: 13px;
+                vertical-align: middle;
+            }
+            tr:last-child td {
+                border-bottom: 0;
+            }
+            .t {
+                font-family: "IBM Plex Mono", monospace;
+                font-variant-numeric: tabular-nums;
+                color: var(--soft);
+                white-space: nowrap;
+            }
+            .subj {
+                color: var(--ink);
+            }
+            .from {
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 12px;
+                color: var(--mute);
+                white-space: nowrap;
+            }
+            .stamp {
+                display: inline-block;
+                padding: 2px 6px;
+                border-radius: var(--radius-stamp);
+                font:
+                    500 10.5px "IBM Plex Mono",
+                    monospace;
+                letter-spacing: 0.06em;
+            }
+            .stamp.ok {
+                color: var(--ok);
+                background: color-mix(in oklab, var(--ok) 15%, transparent);
+            }
+            .stamp.warn {
+                color: var(--warn);
+                background: color-mix(in oklab, var(--warn) 15%, transparent);
+            }
+            .stamp.fail {
+                color: var(--fail);
+                background: color-mix(in oklab, var(--fail) 15%, transparent);
+            }
+            .json {
+                margin: 0;
+                padding: 16px;
+                font:
+                    400 12.5px/1.65 "IBM Plex Mono",
+                    monospace;
+                color: var(--ink);
+                background: var(--sunk);
+                overflow-x: auto;
+            }
+            .json .k {
+                color: var(--mute);
+            }
+            .json .p {
+                color: var(--mute);
+            }
+            .meta {
+                padding: 12px 16px;
+                border-top: 1px solid var(--rule);
+                color: var(--mute);
+                font-size: 12px;
+            }
+            .meta code {
+                font-family: "IBM Plex Mono", monospace;
+            }
+            .skin-c .title {
+                font-size: 24px;
+            }
+            .skin-c td {
+                font-size: 12.5px;
+            }
+            .skin-c .eyebrow,
+            .skin-c .card-head {
+                font-family: "IBM Plex Mono", monospace;
+            }
+            footer.note {
+                color: #6f7a88;
+                font-size: 12px;
+                padding: 32px 24px 48px;
+                max-width: 1180px;
+                margin: 0 auto;
+            }
+            @media (max-width: 860px) {
+                .grid {
+                    grid-template-columns: 1fr;
+                }
+                .head {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="doc">
+            <h1>Envelo — three directions</h1>
+            <p>
+                The same screen, rendered three ways: the Matches list with one
+                document open. Content is real (an IDFC card alert), so the
+                type, density and status colours are judged on the thing the app
+                actually shows.
+            </p>
+            <p>
+                Structure is identical in all three — rail, page head, filters,
+                list, document. Only the skin changes, which is the point: pick
+                the skin without renegotiating the layout.
+            </p>
+        </div>
+
+        <template id="mock">
+            <div class="app">
+                <div class="head">
+                    <div>
+                        <div class="eyebrow">Pipeline</div>
+                        <h2 class="title">Matches</h2>
+                        <div class="sub">
+                            4 matched today · 1 failed · last poll 12s ago
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn">Poll now</button>
+                        <button class="btn solid">Teach template</button>
+                    </div>
+                </div>
+
+                <div class="bar">
+                    <div class="seg">
+                        <span class="on">All</span><span>Matched</span
+                        ><span>Failed</span>
+                    </div>
+                    <input
+                        class="input"
+                        placeholder="Search subject or sender"
+                    />
+                    <div class="seg">
+                        <span>IDFC card spend</span><span>All parsers</span>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="card scroll">
+                        <div class="card-head">
+                            <span>Matches</span><span>Page 1 of 2</span>
+                        </div>
+                        <table>
+                            <tr>
+                                <td class="t">12:04</td>
+                                <td class="subj">
+                                    INR 569.00 was spent using your IDFC FIRST
+                                    Bank Credit Card…
+                                </td>
+                                <td class="from">alerts@idfcfirstbank.com</td>
+                                <td><span class="stamp ok">DELIVERED</span></td>
+                            </tr>
+                            <tr>
+                                <td class="t">11:02</td>
+                                <td class="subj">
+                                    Salary credited to your account
+                                </td>
+                                <td class="from">alerts@hdfcbank.com</td>
+                                <td>
+                                    <span class="stamp ok">DELIVERED</span>
+                                    <span class="stamp warn">TIED</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t">09:48</td>
+                                <td class="subj">
+                                    Your card statement is ready
+                                </td>
+                                <td class="from">
+                                    statements@idfcfirstbank.com
+                                </td>
+                                <td>
+                                    <span class="stamp fail"
+                                        >FAILED EXTRACTION</span
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t">08:15</td>
+                                <td class="subj">
+                                    INR 1,299.00 was spent at SWIGGY
+                                </td>
+                                <td class="from">alerts@idfcfirstbank.com</td>
+                                <td>
+                                    <span class="stamp warn">RETRYING</span>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="meta">‹ Prev · Page 1 of 2 · Next ›</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <span>Document</span><span>IDFC v2</span>
+                        </div>
+                        <pre class="json"><span class="p">{</span>
+  <span class="k">"amount"</span>: "569.00",
+  <span class="k">"card_last4"</span>: "2483",
+  <span class="k">"merchant"</span>: "FRESHTOHOME FOODS PRIV",
+  <span class="k">"posted_on"</span>: "29 NOV 2026",
+  <span class="k">"posted_at"</span>: "11:14 AM"
+<span class="p">}</span></pre>
+                        <div class="meta">
+                            2 templates matched this message ·
+                            <code>message.id</code> 0193f2…
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <section class="skin skin-a">
+            <div class="doc" style="padding: 0; max-width: 1100px">
+                <div class="skin-id">
+                    <b>A — Nocturne</b
+                    ><span
+                        >dark-first · sky accent · 40px rows · 14px cards</span
+                    >
+                </div>
+                <p class="skin-note">
+                    The family default. Cool canvas, one elevated card, hairline
+                    rules, serif titles, every value in mono. Reads as a control
+                    room you leave open.
+                </p>
+                <div class="swatches">
+                    <div class="sw">
+                        <i style="background: #080b10"></i><b>canvas</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #111823"></i><b>card</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #d9dee6"></i><b>ink</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #a9b6c7"></i><b>soft</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #7dd3fc"></i><b>accent</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #4ade80"></i><b>ok</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #fb7185"></i><b>fail</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #fbbf24"></i><b>warn</b>
+                    </div>
+                </div>
+                <div data-mock></div>
+            </div>
+        </section>
+
+        <section class="skin skin-b">
+            <div class="doc" style="padding: 0; max-width: 1100px">
+                <div class="skin-id">
+                    <b>B — Paper</b
+                    ><span
+                        >light-first · teal accent · 44px rows · 10px
+                        cards</span
+                    >
+                </div>
+                <p class="skin-note">
+                    Mail is letters, so the surface is warm paper and the
+                    structure is ruled. Best in daylight, in screenshots, and
+                    for a first impression that says “email tool” rather than
+                    “log viewer”.
+                </p>
+                <div class="swatches">
+                    <div class="sw">
+                        <i style="background: #f5f2ea"></i><b>canvas</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #fffdf8"></i><b>card</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #ece7dc"></i><b>sunk</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #1b2430"></i><b>ink</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #0f6b6b"></i><b>accent</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #2f7d4f"></i><b>ok</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #a8323c"></i><b>fail</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #96650f"></i><b>warn</b>
+                    </div>
+                </div>
+                <div data-mock></div>
+            </div>
+        </section>
+
+        <section class="skin skin-c">
+            <div class="doc" style="padding: 0; max-width: 1100px">
+                <div class="skin-id">
+                    <b>C — Terminal</b
+                    ><span>dense · cyan accent · 32px rows · 3px corners</span>
+                </div>
+                <p class="skin-note">
+                    Flat panels, mono labels, no serif, no rounding. Fits forty
+                    matches on one screen; reads as “for developers only” to
+                    anyone else, and gives up the family's title layer.
+                </p>
+                <div class="swatches">
+                    <div class="sw">
+                        <i style="background: #0a0c0d"></i><b>canvas</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #101415"></i><b>card</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #d8dee3"></i><b>ink</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #93a1ad"></i><b>soft</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #56d4dd"></i><b>accent</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #7ee787"></i><b>ok</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #ff7b72"></i><b>fail</b>
+                    </div>
+                    <div class="sw">
+                        <i style="background: #e3b341"></i><b>warn</b>
+                    </div>
+                </div>
+                <div data-mock></div>
+            </div>
+        </section>
+
+        <footer class="note">
+            Design comparison only — no app code. Fonts load from Google Fonts
+            here; the app self-hosts them via
+            <code>@fontsource-variable</code>. The full inventory of pages,
+            overlays and kit components is in
+            <code>docs/design/UI_OPTIONS.md</code>.
+        </footer>
+
+        <script>
+            const mock = document.getElementById("mock");
+            document.querySelectorAll("[data-mock]").forEach((slot) => {
+                slot.appendChild(mock.content.cloneNode(true));
+            });
+        </script>
+    </body>
+</html>

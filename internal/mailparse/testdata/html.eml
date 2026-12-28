@@ -1,0 +1,8 @@
+From: alerts@idfcfirstbank.com
+To: me@example.com
+Subject: Transaction alert
+Date: Sun, 29 Nov 2026 11:14:00 +0530
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>INR&nbsp;569.00 was spent</p><p>Available Limit: INR&nbsp;188658.88</p></body></html>
