@@ -1,6 +1,7 @@
 package secrets
 
 import (
+	"encoding/base64"
 	"strings"
 	"testing"
 )
@@ -70,7 +71,12 @@ func TestTamperedCiphertextFails(t *testing.T) {
 		t.Fatalf("Encrypt: %v", err)
 	}
 
-	tampered := encrypted[:len(encrypted)-1] + "A"
+	raw, err := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(encrypted, prefix))
+	if err != nil {
+		t.Fatalf("decoding ciphertext: %v", err)
+	}
+	raw[len(raw)-1] ^= 0x01
+	tampered := prefix + base64.RawURLEncoding.EncodeToString(raw)
 	if _, err := cipher.Decrypt(tampered); err == nil {
 		t.Fatal("a tampered value decrypted")
 	}
