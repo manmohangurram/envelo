@@ -200,8 +200,9 @@ git push origin v0.1.0
 The `v*` tag runs `.github/workflows/docker-publish.yml`, which builds the arm64 image natively,
 stamps the tag into the binary and pushes `ghcr.io/manmohangurram/envelo:v0.1.0` plus `:latest`.
 `prune-packages.yml` keeps the newest five release images. `ci.yml` runs the gates on a pull request
-when it is marked ready for review (`ready_for_review`) or dispatched by hand. Release notes live in
-[`CHANGELOG.md`](CHANGELOG.md).
+when it is marked ready for review (`ready_for_review`) or dispatched by hand; `warm-cache.yml` seeds
+the main-scoped Go and npm caches on each push to `main` so the next PR run starts warm. Release
+notes live in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Support
 
